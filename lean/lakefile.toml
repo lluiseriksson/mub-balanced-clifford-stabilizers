@@ -1,0 +1,8 @@
+name = "mub_balanced"
+version = "0.1.0"
+defaultTargets = ["MubBalanced"]
+
+[[lean_lib]]
+name = "MubBalanced"
+moreLeanArgs = ["-DwarningAsError=true"]
+

@@ -1,0 +1,163 @@
+{
+  "theorem1_stabilizers_and_orbits": {
+    "11": {
+      "O_pm_order": 48,
+      "S0": -2,
+      "circle_minus": 12,
+      "circle_plus": 12,
+      "exhaustive_stab_PC": 24,
+      "exhaustive_stab_PEC": 48,
+      "orbit_size": 6655,
+      "pos_jacobsthal_count": 4
+    },
+    "19": {
+      "O_pm_order": 80,
+      "S0": -2,
+      "circle_minus": 20,
+      "circle_plus": 20,
+      "exhaustive_stab_PC": null,
+      "exhaustive_stab_PEC": null,
+      "orbit_size": null,
+      "pos_jacobsthal_count": 8
+    },
+    "23": {
+      "O_pm_order": 96,
+      "S0": -2,
+      "circle_minus": 24,
+      "circle_plus": 24,
+      "exhaustive_stab_PC": null,
+      "exhaustive_stab_PEC": null,
+      "orbit_size": null,
+      "pos_jacobsthal_count": 10
+    },
+    "27": {
+      "G1_Z_omega3": [
+        -3,
+        -6
+      ],
+      "G1_sq": -27,
+      "O_pm_order": 112,
+      "S0": -2,
+      "circle_minus": 28,
+      "circle_plus": 28,
+      "orbit_size": 255879,
+      "pos_jacobsthal_count": 12
+    },
+    "3": {
+      "O_pm_order": 16,
+      "S0": -2,
+      "circle_minus": 4,
+      "circle_plus": 4,
+      "exhaustive_stab_PC": 24,
+      "exhaustive_stab_PEC": 48,
+      "orbit_size": 9,
+      "pos_jacobsthal_count": 0
+    },
+    "31": {
+      "O_pm_order": 128,
+      "S0": -2,
+      "circle_minus": 32,
+      "circle_plus": 32,
+      "exhaustive_stab_PC": null,
+      "exhaustive_stab_PEC": null,
+      "orbit_size": null,
+      "pos_jacobsthal_count": 14
+    },
+    "7": {
+      "O_pm_order": 32,
+      "S0": -2,
+      "circle_minus": 8,
+      "circle_plus": 8,
+      "exhaustive_stab_PC": 16,
+      "exhaustive_stab_PEC": 32,
+      "orbit_size": 1029,
+      "pos_jacobsthal_count": 2
+    }
+  },
+  "theorem2_d1mod4_nonexistence": {
+    "1D_purity_gaps": {
+      "13": "5/84",
+      "17": "7/144",
+      "25": "11/312",
+      "29": "13/420",
+      "37": "17/684",
+      "41": "19/840",
+      "5": "1/12",
+      "9": "3/40"
+    },
+    "E_eta_CS_poly_diff": {
+      "101": 89971204,
+      "13": 3172,
+      "17": 24004,
+      "25": 192100,
+      "29": 393124,
+      "37": 1209604,
+      "5": -380,
+      "9": -1116
+    },
+    "d5_radical_gap_sq": {
+      "diff": 15,
+      "lhs": 96,
+      "rhs": 81
+    },
+    "d9_radical_gap_sq": {
+      "diff": 9,
+      "lhs": 169,
+      "rhs": 160
+    }
+  },
+  "theorem3_d3mod4_weil_and_mus_separation": {
+    "chi2_parity_verified_primes": [
+      3,
+      7,
+      11,
+      19,
+      23,
+      31,
+      43,
+      47,
+      59,
+      67,
+      71
+    ],
+    "d23_order3_MUS_non_balanced": {
+      "J_int": 0,
+      "K_int": 0,
+      "S_3rd_diff": 48,
+      "S_AAB": -18,
+      "S_BBB": -66,
+      "m": 8,
+      "order": 3,
+      "p": 23
+    },
+    "d71_order6_MUS_non_balanced": {
+      "J_int": 0,
+      "K_int": 0,
+      "S_3rd_diff": 0,
+      "S_4th_diff": -4032,
+      "S_AAAB": 2772,
+      "S_AAB": -42,
+      "S_ABBB": 2268,
+      "S_BBB": -42,
+      "m": 12,
+      "order": 6,
+      "p": 71
+    }
+  },
+  "theorem4_d3_complete_classification": {
+    "distinct_hesse_orbit_states": 9,
+    "nonconc_cs_bound": {
+      "gap": 108,
+      "sum_sq": 148,
+      "threshold_sq": 256
+    },
+    "orbit_counts": {
+      "conc_0": 24,
+      "conc_1": 24,
+      "conc_2": 24,
+      "nonconc_minus": 72,
+      "nonconc_plus": 72
+    },
+    "total_assignments_checked": 216
+  }
+}

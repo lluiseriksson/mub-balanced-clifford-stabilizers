@@ -1,0 +1,20 @@
+import MubBalanced
+
+#print axioms MubBalanced.Universal.orbit_size_identity
+#print axioms MubBalanced.Universal.unitary_orbit_size_identity
+#print axioms MubBalanced.Universal.gauss_inversion_contradiction
+#print axioms MubBalanced.Universal.unique_origin_separation
+#print axioms MubBalanced.Universal.d3_exception_exact
+#print axioms MubBalanced.Universal.d1mod4_1D_purity_gap
+#print axioms MubBalanced.Universal.d1mod4_a_minus_negative
+#print axioms MubBalanced.Universal.d1mod4_cs_obstruction_all_ge13
+#print axioms MubBalanced.Universal.d5_d9_radical_obstruction
+#print axioms MubBalanced.Universal.d3_nonconcurrent_strict_neg
+#print axioms MubBalanced.Universal.d3_concurrent_cubic_nonpos
+#print axioms MubBalanced.Universal.d3_pure_state_det_zero
+#print axioms MubBalanced.FiniteFieldCerts.jacobsthal_prime_certs
+#print axioms MubBalanced.FiniteFieldCerts.circle_prime_certs
+#print axioms MubBalanced.FiniteFieldCerts.exhaustive_stabilizer_d3
+#print axioms MubBalanced.FiniteFieldCerts.exhaustive_stabilizer_d7
+#print axioms MubBalanced.FiniteFieldCerts.f27_jacobsthal_and_circles
+#print axioms MubBalanced.FiniteFieldCerts.d23_order3_mus_non_balanced
