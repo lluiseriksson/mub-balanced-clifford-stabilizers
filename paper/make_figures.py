@@ -91,8 +91,8 @@ def make_fig1(out_path):
     ax1.set_xticks(x_pos)
     ax1.set_xticklabels([f"$d={d}$" if d != 27 else "$d=27$\n$(3^3)$" for d in dims_3])
     ax1.set_ylim(0, 3.65)
-    ax1.set_ylabel(r"$|\mathrm{Stab}_{\mathrm{PEC}(d)}(\rho_0)| \,/\, [4(d+1)]$")
-    ax1.set_title(r"(a) Extended Clifford stabilizer ratio ($d \equiv 3\ (\mathrm{mod}\ 4)$)")
+    ax1.set_ylabel(r"$|\mathrm{Stab}_{\mathrm{PEC}_{\mathrm{res}}(d)}(\rho_0)| \,/\, [4(d+1)]$")
+    ax1.set_title(r"(a) Restricted extended Clifford stabilizer ratio ($d \equiv 3\ (\mathrm{mod}\ 4)$)")
     ax1.grid(axis="y", linestyle=":", alpha=0.45)
     ax1.annotate(
         "Sharp $d=3$ exception:\norder $48$ vs $16$\n(orbit $9$ vs $27$)",
@@ -163,7 +163,7 @@ def make_fig2(out_path):
     ax1.fill_between(idx, sp, sm, color="#f5b7b1", alpha=0.35)
     ax1.set_xlabel("Order statistic rank $k$ ($1 \\leq k \\leq 23$)")
     ax1.set_ylabel("Outcome probability")
-    ax1.set_title(r"(a) MUS vs MUB-balanced separation ($d=23$, order $3$)")
+    ax1.set_title(r"(a) MUS vs MUB-balanced separation ($d=23$, $\chi$ order $3$)")
     ax1.set_xlim(0.5, 23.5)
     ax1.grid(True, linestyle=":", alpha=0.45)
     ax1.legend(loc="upper left", frameon=True)
@@ -171,7 +171,7 @@ def make_fig2(out_path):
         13.0, 0.015,
         r"$P_+ = P_- = \frac{1}{12}$ (exact MUS)" + "\n"
         + r"$|\Delta_3| = \frac{\sqrt{69}}{8832} \approx 9.41 \times 10^{-4}$" + "\n"
-        + r"($d=71$ order $6$: $\Delta_3=0$, $\Delta_4 \neq 0$)",
+        + r"($d=71$, $\chi$ order $6$: $\Delta_3=0$, $\Delta_4 \neq 0$)",
         fontsize=8.0,
         bbox=dict(boxstyle="round,pad=0.3", fc="#fef9e7", ec="#b7950b", lw=0.7),
     )

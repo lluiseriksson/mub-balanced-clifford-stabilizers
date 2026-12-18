@@ -49,13 +49,14 @@ def main():
     # Theorem 1: d=3 stabilizer 48 and orbit 9
     assert cert["theorem1_stabilizers_and_orbits"]["3"]["exhaustive_stab_PEC"] == 48
     assert cert["theorem1_stabilizers_and_orbits"]["3"]["orbit_size"] == 9
-    assert re.search(r"order \$48\$", tex)
-    assert re.search(r"cardinality \$9\$", tex)
+    assert re.search(r"order \$48", tex)
+    assert re.search(r"orbit size \$9\$", tex)
 
     # Theorem 3: d=23 witness (S_AAB = -18, S_BBB = -66, diff = 48, Delta_3 approx 9.40514477e-4)
     w23 = cert["theorem3_d3mod4_weil_and_mus_separation"]["d23_order3_MUS_non_balanced"]
     assert w23["S_AAB"] == -18 and w23["S_BBB"] == -66 and w23["S_3rd_diff"] == 48
     assert "S_{AAB} = -18" in tex and "S_{BBB} = -66" in tex and "S_{AAB} - S_{BBB} = 48" in tex
+    assert "g_{23} = R(2)" in tex and "g_{71} = R(9)" in tex
     m23 = re.search(r"\\frac\{\\sqrt\{69\}\}\{8832\}\s*\\approx\s*([0-9.]+)\s*\\times\s*10\^\{-4\}", tex)
     assert m23, "Could not parse d=23 Delta_3 decimal in paper/main.tex"
     val23_tex = mp.mpf(m23.group(1)) * mp.mpf("1e-4")
