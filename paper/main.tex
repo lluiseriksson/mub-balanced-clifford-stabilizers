@@ -17,18 +17,18 @@
   linkcolor=blue!55!black,
   citecolor=green!45!black,
   urlcolor=blue!55!black,
-  pdftitle={Exact Extended Clifford Stabilizers, Orbit Cardinalities, and Circularly Symmetric Classification of MUB-Balanced States in Odd Prime Power Dimensions},
+  pdftitle={Exact Restricted Extended Clifford Stabilizers and Circularly Symmetric MUB-Balanced and Minimum-Uncertainty States in Odd Prime Power Dimensions},
   pdfauthor={Lluis Eriksson}
 }
 
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}{Definition}[section]
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}[section]
 
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\C}{\mathbb{C}}
@@ -41,13 +41,13 @@
 \newcommand{\SL}{\operatorname{SL}}
 \newcommand{\GL}{\operatorname{GL}}
 \newcommand{\SO}{\operatorname{SO}}
-\newcommand{\PEC}{\operatorname{PEC}}
-\newcommand{\PC}{\operatorname{PC}}
+\newcommand{\PEC}{\operatorname{PEC}_{\mathrm{res}}}
+\newcommand{\PC}{\operatorname{PC}_{\mathrm{res}}}
 \newcommand{\RePart}{\operatorname{Re}}
 \newcommand{\ImPart}{\operatorname{Im}}
 \newcommand{\sgn}{\operatorname{sgn}}
 
-\title{\textbf{Exact Extended Clifford Stabilizers, Orbit Cardinalities, and Circularly Symmetric Classification of MUB-Balanced States in Odd Prime Power Dimensions}}
+\title{\textbf{Exact Restricted Extended Clifford Stabilizers and Circularly Symmetric MUB-Balanced and Minimum-Uncertainty States in Odd Prime Power Dimensions}}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -55,165 +55,158 @@
 \maketitle
 
 \begin{abstract}
-We resolve the extended Clifford stabilizer and orbit-cardinality conjecture of Appleby, Bengtsson, and Dang (\textit{Quantum Inf. Comput.} \textbf{15}, 1261-1294, 2015, Section~11) for MUB-balanced states in all odd prime power dimensions $d = p^n \equiv 3 \pmod 4$, determine the complete classification of circularly symmetric minimum uncertainty states (MUS) and MUB-balanced states across all odd prime power dimensions $d = p^n$ in the setting of Amburg, Sharma, Sussman, and Wootters (\textit{J. Math. Phys.} \textbf{55}, 122206, 2014), and establish the complete unconditional classification of all MUB-balanced pure states in $d = 3$.
-First (Theorem~\ref{thm:stabilizer}), for every odd prime power $d = p^n \equiv 3 \pmod 4$ with $d \ge 7$, we prove via elementary two-dimensional quadratic Gauss-sum inversion that the projective extended Clifford stabilizer of the canonical MUB-balanced state $\rho_0 = |\psi_0\rangle\langle\psi_0|$ is precisely $\Stab_{\PEC(d)}(\rho_0) = O^{\pm}(2,\F_d)$ of exact order $4(d+1)$ (with unitary subgroup of order $2(d+1)$), confirming the conjectured orbit cardinality $|\PEC(d)\cdot\rho_0| = |\PC(d)\cdot\rho_0| = d^3(d-1)/2$. We simultaneously uncover a sharp exception at $d = 3$, missed in the numerical checks $d \in \{7,11,19\}$ of Appleby, Bengtsson, and Dang: because the positive Jacobsthal count $(d-3)/2$ vanishes at $d=3$, the discrete Wigner function $W_0$ is constant ($1/6$) on all nonzero phase-space points, yielding $\Stab_{\PEC(3)}(\rho_0) = \SL^{\pm}(2,\F_3)$ of order $48$ (not $16$) and exact orbit cardinality $9$ (not $27$).
-Second (Theorem~\ref{thm:d1mod4}), for every odd prime power $d = p^n \equiv 1 \pmod 4$, we prove that no circularly symmetric ($\SO(2,\F_d)$-invariant) pure state is a minimum uncertainty state, and \emph{a fortiori} none is MUB-balanced: all $d-2$ one-dimensional eigenstates fail with purity $1/(d-1) < 2/(d+1)$, while on the unique two-dimensional invariant subspace $E_{\mathrm{inv}}$ the two isotropic purity constraints force a universal Cauchy-Schwarz obstruction for all $d \ge 13$ and exact nonzero non-isotropic purity splittings $2\sqrt{5}(4\sqrt{6}-9)/75$ at $d = 5$ and $4(13-4\sqrt{10})/135$ at $d = 9$.
-Third (Theorem~\ref{thm:d3mod4}), for every odd prime power $d = p^n \equiv 3 \pmod 4$, we classify all $d$ circularly symmetric pure states via the multiplicity-free Weil decomposition of $\SO(2,\F_d) \cong \Z_{d+1}$, prove that $|\psi_0\rangle$ is the unique circularly symmetric state invariant under radial sign reversal $s \mapsto -s$ (equivalently $O^{\pm}(2,\F_d)$-invariance), and demonstrate strict separation between MUS and MUB-balancedness within the circularly symmetric sector via exact integer witnesses at $d = 23$ (order-$3$ character failing at the third moment, $|\Delta_3| = \sqrt{69}/8832$) and $d = 71$ (order-$6$ character matching second and third moments while failing at the fourth moment, $|\Delta_4| = 7\sqrt{213}/470385792$).
-Fourth (Theorem~\ref{thm:d3complete}), without any symmetry assumption, we prove via exact Radon inversion over $\F_3^2$ across all $216$ striation assignments that every MUB-balanced pure state in $\C^3$ belongs to the unique $9$-element Clifford orbit $\{\frac{1}{2}(I_3 - A_{\mathbf{p}_0}) : \mathbf{p}_0 \in \F_3^2\}$.
-All algebraic identities, finite-field certificates, and moment witnesses are independently machine-verified across four layers: an exact zero-float Python verifier, a $60$-digit \texttt{mpmath} verifier, a \texttt{pytest} suite with adversarial negative controls, and $18$ \texttt{Init}-only Lean~4.36.0 theorems.
+We resolve the restricted extended Clifford stabilizer and orbit-cardinality conjecture of Appleby, Bengtsson, and Dang (\textit{Quantum Inf. Comput.} \textbf{15}, 1261-1294, 2015, Section~11) for MUB-balanced states in all odd prime power dimensions $d = p^n \equiv 3 \pmod 4$, analyze the circularly symmetric ($\SO(2,\F_d)$-invariant) pure states across all odd prime power dimensions $d = p^n$ in the framework of Amburg, Sharma, Sussman, and Wootters (\textit{J. Math. Phys.} \textbf{55}, 122206, 2014), and provide an independent Radon-inversion proof of the unconditional classification of MUB-balanced qutrit states.
+First (Theorem~\ref{thm:stabilizer}), for every odd prime power $d = p^n \equiv 3 \pmod 4$ with $d \ge 7$, we prove via elementary two-dimensional quadratic Gauss-sum inversion that the stabilizer of the canonical MUB-balanced state $\rho_0 = |\psi_0\rangle\langle\psi_0|$ in the restricted projective extended Clifford group $\PEC(d) \cong \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$ is precisely $O^{\pm}(2,\F_d)$ of exact order $4(d+1)$ (with unitary subgroup of order $2(d+1)$), confirming the conjectured orbit cardinality $|\PEC(d)\cdot\rho_0| = |\PC(d)\cdot\rho_0| = d^3(d-1)/2$. The proof simultaneously identifies why $d = 3$ is the unique exception to the $4(d+1)$ formula (recovering the known Hesse stabilizer $\SL^{\pm}(2,\F_3)$ of order $48$ and orbit size $9$): the positive Jacobsthal count $(d-3)/2$ vanishes if and only if $d = 3$.
+Second (Theorem~\ref{thm:d1mod4}), for every odd prime power $d = p^n \equiv 1 \pmod 4$, we prove that no circularly symmetric pure state is a minimum uncertainty state (MUS), and \emph{a fortiori} none is MUB-balanced: all $d-2$ one-dimensional eigenstates fail with purity $1/(d-1) < 2/(d+1)$, while on the unique two-dimensional invariant subspace $E_{\mathrm{inv}}$ the two isotropic purity constraints trigger a universal Cauchy-Schwarz obstruction for all $d \ge 13$ and an exact closed-form non-isotropic purity splitting that is nonzero for every odd prime power, equaling $2\sqrt{5}(4\sqrt{6}-9)/75$ at $d = 5$ and $4(13-4\sqrt{10})/135$ at $d = 9$.
+Third (Theorem~\ref{thm:d3mod4}), for every odd prime power $d = p^n \equiv 3 \pmod 4$, we parametrize all $d$ circularly symmetric pure states via the quadratic-character twist $U_R = \chi_2(R)\mathcal{W}(R)$ of the canonical Weil restriction to $\SO(2,\F_d) \cong \Z_{d+1}$, prove that $\rho_0$ is the unique circularly symmetric state satisfying radial sign reversal $f_\chi(-s) = f_\chi(s)$ (equivalently $O^{\pm}(2,\F_d)$-invariance), and prove that circularly symmetric MUS states strictly separate from MUB-balanced states in the nonsplit family via exact integer moment witnesses at $d = 23$ ($|\Delta_3| = \sqrt{69}/8832$) and $d = 71$ ($\Delta_3 = 0$, $|\Delta_4| = 7\sqrt{213}/470385792$).
+Fourth (Theorem~\ref{thm:d3complete}), without any symmetry assumption or appeal to SIC-POVM fiducial classification, we prove via exact Radon inversion over $\F_3^2$ across all $216$ striation assignments that every MUB-balanced pure state in $\C^3$ belongs to the unique $9$-element Clifford orbit $\{\frac{1}{2}(I_3 - A_{\mathbf{p}_0}) : \mathbf{p}_0 \in \F_3^2\}$, recovering the known qutrit classification by elementary determinant analysis.
+Supporting algebraic identities, finite-field enumerations, exact integer witnesses, and selected formal lemmas are archived across four complementary verification layers (Appendix~\ref{app:repro}).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-A complete set of $d+1$ mutually unbiased bases (MUBs) $\{|e_j^{(\mu)}\rangle : 0 \le j < d,\, \mu \in \mathbb{P}^1(\F_d)\}$ exists in every prime power dimension $d = p^n$, constructed canonically from the finite-field Heisenberg-Weyl displacement operators and phase-point operators~\cite{Wootters1987,GHW2004,Gross2006}. Given a pure state $\rho = |\psi\rangle\langle\psi|$ in $\C^d$, write $p_j^{(\mu)} = |\langle e_j^{(\mu)}|\psi\rangle|^2$ for its outcome distribution in basis $\mu$ and $P_\mu(\psi) = \sum_{j=0}^{d-1} (p_j^{(\mu)})^2$ for the corresponding purity. Because the $d+1$ MUBs form a complex projective $2$-design, every pure state obeys the universal identity~\cite{Larsen1990,Ivanovic1992,WoottersSussman2007}
+A complete set of $d+1$ mutually unbiased bases (MUBs) $\{|e_j^{(\mu)}\rangle : 0 \le j < d,\, \mu \in \mathbb{P}^1(\F_d)\}$ exists in every prime power dimension $d = p^n$, arising canonically from the finite-field Heisenberg-Weyl displacement operators and phase-point operators~\cite{Wootters1987,GHW2004,Gross2006}. For a pure state $\rho = |\psi\rangle\langle\psi|$ in $\C^d$, let $p_j^{(\mu)} = |\langle e_j^{(\mu)}|\psi\rangle|^2$ denote its outcome distribution in basis $\mu$ and $P_\mu(\psi) = \sum_{j=0}^{d-1} (p_j^{(\mu)})^2$ its purity. Because a complete set of $d+1$ MUBs forms a complex projective $2$-design~\cite{KlappeneckerRotteler2005}, every pure state obeys the universal identity~\cite{Larsen1990,WoottersSussman2007}
 \begin{equation}\label{eq:purity_sum}
-  \sum_{\mu \in \mathbb{P}^1(\F_d)} P_\mu(\psi) = 2,
+  \sum_{\mu \in \mathbb{P}^1(\F_d)} P_\mu(\psi) = 2.
 \end{equation}
-which by convexity of $-\log_2$ implies the R\'enyi-$2$ entropic uncertainty bound $\sum_\mu H_2(p^{(\mu)}) \ge (d+1)\log_2\bigl((d+1)/2\bigr)$. A pure state is called a \emph{minimum uncertainty state} (MUS) if it saturates this bound, which holds if and only if
+By strict convexity of $-\log_2$, the sum of R\'enyi-$2$ entropies obeys $\sum_\mu H_2(p^{(\mu)}) \ge (d+1)\log_2\bigl((d+1)/2\bigr)$ (cf.~\cite{Ivanovic1992,WoottersSussman2007}). A pure state is called a \emph{minimum uncertainty state} (MUS) if it saturates this bound, which holds if and only if
 \begin{equation}\label{eq:mus_cond}
   P_\mu(\psi) = \frac{2}{d+1} \qquad \text{for all } \mu \in \mathbb{P}^1(\F_d).
 \end{equation}
-Introduced by Wootters and Sussman~\cite{WoottersSussman2007}, a pure state is called \emph{MUB-balanced} if the multisets $\{p_j^{(\mu)} : 0 \le j < d\}$ are identical across all $d+1$ bases (that is, the probability vectors in different bases are permutations of one another). Every MUB-balanced state is automatically a MUS by~\eqref{eq:purity_sum}.
+Wootters and Sussman~\cite{WoottersSussman2007} introduced the stronger notion of states whose probability multisets $\{p_j^{(\mu)} : 0 \le j < d\}$ coincide across all $d+1$ bases (calling them ``rotationally invariant'' and constructing examples in all even prime power dimensions $d = 2^n$). Amburg, Sharma, Sussman, and Wootters~\cite{ASSW2014} subsequently adopted the term \emph{MUB-balanced} for this property and constructed, for every odd prime power $d = p^n \equiv 3 \pmod 4$, a distinguished pure state $|\psi_0\rangle$ whose discrete Wigner function $W_0$ is both MUB-balanced and \emph{circularly symmetric}, meaning $W_0(R\mathbf{p}) = W_0(\mathbf{p})$ for all $R \in \SO(2,\F_d)$. Every MUB-balanced state is automatically a MUS by~\eqref{eq:purity_sum}. Amburg et al.~\cite{ASSW2014} noted that their construction fails for $d \equiv 1 \pmod 4$, and observed in Section~6 of~\cite{ASSW2014} that in $d \equiv 3 \pmod 4$ circular symmetry alone did not appear sufficient for MUB-balancedness without an additional radial sign-reversal symmetry between $q^2 + p^2 = c$ and $q^2 + p^2 = -c$.
 
-While Wootters and Sussman constructed MUB-balanced states in all even prime power dimensions $d = 2^n$, the odd prime power case proved far more subtle. In 2014, Amburg, Sharma, Sussman, and Wootters~\cite{ASSW2014} constructed, for every odd prime power $d = p^n \equiv 3 \pmod 4$, a distinguished pure state $|\psi_0\rangle$ whose discrete Wigner function $W_0$ is both MUB-balanced and \emph{circularly symmetric}, meaning $W_0(R\mathbf{p}) = W_0(\mathbf{p})$ for all $R \in \SO(2,\F_d)$, and noted that their construction fails for $d \equiv 1 \pmod 4$ and yielded only a single circularly symmetric MUB-balanced state per dimension $d \equiv 3 \pmod 4$ rather than an entire oscillator-like basis of $d$ states. Shortly thereafter, Appleby, Bengtsson, and Dang~\cite{ABD2015} constructed MUB-balanced states as eigenvectors of MUB-cycling $g$-unitaries for all $d = p^n \equiv 3 \pmod 4$, proved that their construction produces the exact same extended Clifford orbit as Amburg et al., identified a subgroup of order $4(d+1)$ in the projective extended Clifford group $\PEC(d)$ stabilizing $|\psi_0\rangle$, and stated two explicit conjectures in Section~11 of~\cite{ABD2015}:
+Appleby, Bengtsson, and Dang~\cite{ABD2015} constructed MUB-balanced states as eigenvectors of MUB-cycling $g$-unitaries for all $d = p^n \equiv 3 \pmod 4$, showed that their states form the same orbit as~\cite{ASSW2014} under the restricted projective extended Clifford group $\PEC(d) \cong \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$ of order $2d^3(d^2-1)$~\cite{Appleby2009,Zhu2015}, identified a $4(d+1)$-element stabilizer subgroup inside $\PEC(d)$, and posed two conjectures in Section~11 of~\cite{ABD2015}:
 \begin{enumerate}
-  \item \textbf{Extended Clifford Stabilizer and Orbit-Cardinality Conjecture (\cite[Section~11]{ABD2015}):} There are no extended Clifford unitaries or anti-unitaries stabilizing $|\psi_0\rangle$ beyond the $4(d+1)$-element subgroup constructed there (verified numerically in~\cite{ABD2015} for $d = 7, 11, 19$), so the extended Clifford orbit of $|\psi_0\rangle$ has exact cardinality $2d^3(d^2-1)/[4(d+1)] = d^3(d-1)/2$.
-  \item \textbf{Completeness Conjecture (\cite[Abstract, Section~1, Section~11]{ABD2015}):} Every MUB-balanced state in odd prime power dimension lies in this single Clifford orbit.
+  \item \textbf{Restricted Extended Clifford Stabilizer and Orbit-Cardinality Conjecture (\cite[Section~11]{ABD2015}):} No elements of $\PEC(d)$ stabilize $\rho_0$ beyond the $4(d+1)$-element subgroup constructed there (checked numerically in~\cite{ABD2015} for $d \in \{7, 11, 19\}$), so the restricted extended Clifford orbit has exact cardinality $2d^3(d^2-1)/[4(d+1)] = d^3(d-1)/2$.
+  \item \textbf{Completeness Conjecture (\cite[Abstract, Section~1, Section~11]{ABD2015}):} Every MUB-balanced state in odd prime power dimension belongs to this single Clifford orbit.
 \end{enumerate}
 
-In this paper, we completely resolve the Extended Clifford Stabilizer and Orbit-Cardinality Conjecture for all odd prime powers $d = p^n \equiv 3 \pmod 4$ (including the previously missed sharp exception at $d = 3$), classify all circularly symmetric MUS and MUB-balanced states across all odd prime power dimensions $d = p^n$ (both $d \equiv 1 \pmod 4$ and $d \equiv 3 \pmod 4$), and unconditionally prove the Completeness Conjecture in $d = 3$.
+In dimension $d = 3$, the Hesse stabilizer of order $48$ and $9$-element Clifford orbit were already established in the SIC-POVM literature by Appleby~\cite{Appleby2005} and Zhu~\cite{Zhu2010}, and Andersson, Bengtsson, Blanchfield, and Dang~\cite{ABBD2015} proved via the classification of qutrit Weyl-Heisenberg SIC fiducials that every qutrit MUS is a SIC fiducial with the unique MUB-balanced family member $\sigma = 0$ generating that $9$-element orbit. By contrast, for general odd prime power dimensions $d = p^n$, the stabilizer conjecture of~\cite[Section~11]{ABD2015}, the circularly symmetric MUS obstruction for $d \equiv 1 \pmod 4$, and the precise structure of circularly symmetric states and MUS separation for $d \equiv 3 \pmod 4$ remained open.
 
 \subsection{Main Results}
 
-Throughout, $d = p^n$ is an odd prime power ($p$ odd prime, $n \ge 1$), $\tr: \F_d \to \F_p$ is the absolute field trace, $\omega = e^{2\pi i/p}$, $\eta: \F_d^* \to \{\pm 1\}$ is the quadratic character $\eta(x) = x^{(d-1)/2}$ (extended by $\eta(0) = 0$), and $Q(\mathbf{p}) = p_1^2 + p_2^2$ on $\F_d^2$. Let $O^{\pm}(2,\F_d) = \{A \in \SL^{\pm}(2,\F_d) : A^T A = \pm I_2\}$, where $\SL^{\pm}(2,\F_d) = \{A \in \GL(2,\F_d) : \det A \in \{\pm 1\}\}$.
+Throughout, $d = p^n$ is an odd prime power ($p$ odd prime, $n \ge 1$), $\tr: \F_d \to \F_p$ is the absolute field trace, $\omega = e^{2\pi i/p}$, $\eta: \F_d^* \to \{\pm 1\}$ is the quadratic character $\eta(x) = x^{(d-1)/2}$ (extended by $\eta(0) = 0$), and $Q(\mathbf{p}) = p_1^2 + p_2^2$ on $\F_d^2$. Let $\SL^{\pm}(2,\F_d) = \{A \in \GL(2,\F_d) : \det A \in \{\pm 1\}\}$ and $O^{\pm}(2,\F_d) = \{A \in \SL^{\pm}(2,\F_d) : A^T A = \pm I_2\}$.
 
-\begin{theorem}[Exact Extended Clifford Stabilizers and Orbit Cardinalities for $d \equiv 3 \pmod 4$]\label{thm:stabilizer}
+We work throughout with the \emph{restricted} (field-linear) projective Clifford group $\PC(d) \cong \F_d^2 \rtimes \SL(2,\F_d)$ and its anti-unitary extension $\PEC(d) \cong \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$~\cite{Appleby2009,ABD2015,Zhu2015}. For prime dimensions $d = p$ ($n = 1$), $\PEC(p)$ coincides with the full projective extended Clifford group; for $n > 1$, the full $n$-qupit Clifford group instead involves $\operatorname{Sp}(2n,p)$ and contains additional non-$\F_d$-linear stabilizers of $\rho_0$ such as the Frobenius unitary $U_F |x\rangle = |x^p\rangle$ (which acts on phase space as $(p_1, p_2) \mapsto (p_1^p, p_2^p)$ and leaves $W_0$ invariant).
+
+\begin{theorem}[Exact Restricted Extended Clifford Stabilizers for $d \equiv 3 \pmod 4$]\label{thm:stabilizer}
 Let $d = p^n \equiv 3 \pmod 4$ be an odd prime power, and let $\rho_0 = |\psi_0\rangle\langle\psi_0|$ be the canonical MUB-balanced state of~\cite{ASSW2014,ABD2015} with discrete Wigner function
 \begin{equation}\label{eq:W0}
   W_0(\mathbf{p}) = \frac{1}{d(d+1)}\left(1 - d\,\delta_{\mathbf{p},\mathbf{0}} + \sum_{x \in \F_d^*} \eta(x^2 + 1)\,\omega^{\tr(x(p_1^2 + p_2^2))}\right).
 \end{equation}
-Under the faithful covariant action $\PEC(d) \cong \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$ on discrete phase space:
+Under the faithful covariant action $\PEC(d) \cong \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$:
 \begin{enumerate}
-  \item \emph{All $d \ge 7$:} $\Stab_{\PEC(d)}(\rho_0) = \{(A,\mathbf{0}) : A \in O^{\pm}(2,\F_d)\}$ has exact order $4(d+1)$, its unitary subgroup $\Stab_{\PC(d)}(\rho_0) = \{(A,\mathbf{0}) : A \in O^{\pm}(2,\F_d),\, \det A = +1\}$ has exact order $2(d+1)$, and the extended and unitary Clifford orbits coincide with exact cardinality
+  \item \emph{All $d \ge 7$:} $\Stab_{\PEC(d)}(\rho_0) = \{(A,\mathbf{0}) : A \in O^{\pm}(2,\F_d)\}$ has exact order $4(d+1)$, its unitary subgroup $\Stab_{\PC(d)}(\rho_0) = \{(A,\mathbf{0}) : A \in O^{\pm}(2,\F_d),\, \det A = +1\}$ has exact order $2(d+1)$, and the extended and unitary restricted Clifford orbits coincide with exact cardinality
   \begin{equation}\label{eq:orbit_ge7}
     |\PEC(d)\cdot \rho_0| = |\PC(d)\cdot \rho_0| = \frac{d^3(d-1)}{2}.
   \end{equation}
-  \item \emph{Sharp exception at $d = 3$:} Because $W_0(\mathbf{0}) = -1/3$ and $W_0(\mathbf{p}) = 1/6$ for all $\mathbf{p} \in \F_3^2 \setminus \{\mathbf{0}\}$, the full linear group stabilizes $\rho_0$: $\Stab_{\PEC(3)}(\rho_0) = \{(A,\mathbf{0}) : A \in \SL^{\pm}(2,\F_3)\}$ has exact order $48 = 3 \cdot 4(3+1)$, $\Stab_{\PC(3)}(\rho_0) = \SL(2,\F_3)$ has exact order $24$, and the exact orbit cardinality is
+  \item \emph{Boundary case $d = 3$:} Because $W_0(\mathbf{0}) = -1/3$ and $W_0(\mathbf{p}) = 1/6$ for all $\mathbf{p} \in \F_3^2 \setminus \{\mathbf{0}\}$, the stabilizer enlarges to $\Stab_{\PEC(3)}(\rho_0) = \{(A,\mathbf{0}) : A \in \SL^{\pm}(2,\F_3)\}$ of exact order $48 = 3 \cdot 4(3+1)$ (unitary subgroup $\SL(2,\F_3)$ of order $24$), recovering the known $9$-element Hesse orbit~\cite{Appleby2005,Zhu2010}
   \begin{equation}\label{eq:orbit_d3}
     |\PEC(3)\cdot \rho_0| = |\PC(3)\cdot \rho_0| = 9 = \frac{1}{3}\cdot\frac{3^3(3-1)}{2},
   \end{equation}
-  consisting precisely of the nine states $\rho_{\mathbf{p}_0} = \frac{1}{2}(I_3 - A_{\mathbf{p}_0})$ for $\mathbf{p}_0 \in \F_3^2$.
+  consisting of the nine states $\rho_{\mathbf{p}_0} = \frac{1}{2}(I_3 - A_{\mathbf{p}_0})$ for $\mathbf{p}_0 \in \F_3^2$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Non-Existence of Circularly Symmetric MUS and MUB-Balanced States for $d \equiv 1 \pmod 4$]\label{thm:d1mod4}
-Let $d = p^n \equiv 1 \pmod 4$ be any odd prime power. Then there is no pure state $|\psi\rangle \in \C^d$ whose discrete Wigner function is circularly symmetric ($W_\psi(R\mathbf{p}) = W_\psi(\mathbf{p})$ for all $R \in \SO(2,\F_d)$) and which is a minimum uncertainty state~\eqref{eq:mus_cond}. In particular, no circularly symmetric MUB-balanced pure state exists in any odd prime power dimension $d = p^n \equiv 1 \pmod 4$.
+\begin{theorem}[Non-Existence of Circularly Symmetric MUS for $d \equiv 1 \pmod 4$]\label{thm:d1mod4}
+Let $d = p^n \equiv 1 \pmod 4$ be any odd prime power. No pure state $|\psi\rangle \in \C^d$ whose discrete Wigner function is circularly symmetric ($W_\psi(R\mathbf{p}) = W_\psi(\mathbf{p})$ for all $R \in \SO(2,\F_d)$) is a minimum uncertainty state~\eqref{eq:mus_cond}. In particular, no circularly symmetric MUB-balanced pure state exists in any odd prime power dimension $d = p^n \equiv 1 \pmod 4$.
 \end{theorem}
 
-\begin{theorem}[Weil Classification and Strict MUS vs MUB-Balanced Separation for $d \equiv 3 \pmod 4$]\label{thm:d3mod4}
-Let $d = p^n \equiv 3 \pmod 4$ be an odd prime power.
+\begin{theorem}[Circularly Symmetric Parametrization, Sign-Reversal Uniqueness, and MUS Separation for $d \equiv 3 \pmod 4$]\label{thm:d3mod4}
+Let $d = p^n \equiv 3 \pmod 4$ be an odd prime power, and parametrize $\SO(2,\F_d) \setminus \{I, -I\}$ by $R(t) = (t^2+1)^{-1}\bigl(\begin{smallmatrix} 1-t^2 & -2t \\ 2t & 1-t^2 \end{smallmatrix}\bigr)$ ($t \in \F_d^*$). Let $\mathcal{W}$ be the canonical Weil representation of $\SL(2,\F_d)$ restricted to $\SO(2,\F_d) \cong \Z_{d+1}$, let $\chi_2 \in \widehat{\SO(2,\F_d)}$ be the unique order-$2$ character, and define the quadratic-character twisted linear lift $U_R := \chi_2(R)\mathcal{W}(R)$.
 \begin{enumerate}
-  \item The canonical Weil representation of $\SO(2,\F_d) \cong \Z_{d+1}$ on $\C^d$ decomposes multiplicity-free into its $d$ nontrivial characters $\chi \in \widehat{\SO(2,\F_d)} \setminus \{\chi_0\}$. Thus there are exactly $d$ circularly symmetric pure states $\rho_\chi = |\psi_\chi\rangle\langle\psi_\chi|$, with exact discrete Wigner functions
+  \item The lift $U_R$ satisfies $\Tr(U_I) = d$ and $\Tr(U_R) = -1$ for all $R \neq I$, decomposing multiplicity-free into the $d$ nontrivial characters $\chi \neq \chi_0$ of $\SO(2,\F_d)$ (equivalently, $\mathcal{W}|_{\SO(2,\F_d)}$ decomposes multiplicity-free into $\chi_{\mathrm{Weil}} = \chi\chi_2 \neq \chi_2$). Thus there are exactly $d$ circularly symmetric pure states $\rho_\chi = |\psi_\chi\rangle\langle\psi_\chi|$, with exact discrete Wigner functions
   \begin{equation}\label{eq:Wchi}
-    W_\chi(\mathbf{p}) = \frac{1}{d(d+1)}\left(1 - \chi(-I)\,d\,\delta_{\mathbf{p},\mathbf{0}} + \sum_{t \in \F_d^*} \overline{\chi(R(t))}\,\omega^{\tr(t(p_1^2+p_2^2))}\right),
+    W_\chi(\mathbf{p}) = \frac{1}{d(d+1)}\left(1 - \chi(-I)\,d\,\delta_{\mathbf{p},\mathbf{0}} + \sum_{t \in \F_d^*} \overline{\chi(R(t))}\,\omega^{\tr(t(p_1^2+p_2^2))}\right).
   \end{equation}
-  where $R(t) = (t^2+1)^{-1}\bigl(\begin{smallmatrix} 1-t^2 & -2t \\ 2t & 1-t^2 \end{smallmatrix}\bigr)$ parametrizes $\SO(2,\F_d)\setminus\{I,-I\}$.
-  \item Writing $W_\chi(\mathbf{p}) = f_\chi(p_1^2 + p_2^2)$ for $\mathbf{p} \neq \mathbf{0}$, the radial sign-reversal symmetry $f_\chi(-s) = f_\chi(s)$ for all $s \in \F_d^*$ holds if and only if $\chi = \chi_2$ is the unique order-$2$ character (for which $\chi_2(R(t)) = \eta(t^2+1)$ and $\rho_{\chi_2} = \rho_0$). Equivalently, $\rho_0$ is the unique $O^{\pm}(2,\F_d)$-invariant pure state in $\C^d$.
-  \item Circularly symmetric MUS states strictly separate from MUB-balanced states for $d \equiv 3 \pmod 4$:
+  \item Writing $W_\chi(\mathbf{p}) = f_\chi(p_1^2 + p_2^2)$ for $\mathbf{p} \neq \mathbf{0}$, the radial sign-reversal symmetry $f_\chi(-s) = f_\chi(s)$ for all $s \in \F_d^*$ holds if and only if $\chi = \chi_2$ (equivalently $\chi_{\mathrm{Weil}} = \chi_0$, giving $\rho_{\chi_2} = \rho_0$). Equivalently, $\rho_0$ is the unique $O^{\pm}(2,\F_d)$-invariant pure state in $\C^d$.
+  \item Within the class of odd prime powers $d \equiv 3 \pmod 4$, circularly symmetric MUS states strictly separate from MUB-balanced states (existentially, though not in every dimension; e.g., at $d = 3$ the two states $\chi \neq \chi_2$ have purities $\frac{1}{2} \pm \frac{\sqrt{3}}{12}$ and are not MUS):
   \begin{itemize}
-    \item At $d = 23$, the two order-$3$ characters ($m \in \{8, 16\}$) yield exact circularly symmetric MUS states ($P_+ = P_- = 1/12$) that strictly fail MUB-balancedness at the third probability moment, with exact separation $|\Delta_3| = \sqrt{69}/8832$ (integer witness $S_{AAB} - S_{BBB} = 48$).
-    \item At $d = 71$, the two order-$6$ characters ($m \in \{12, 60\}$) yield exact circularly symmetric MUS states ($P_+ = P_- = 1/36$) whose third moments also coincide ($\Delta_3 = 0$, $S_{AAB} = S_{BBB} = -42$) while strictly failing MUB-balancedness at the fourth moment, with exact separation $|\Delta_4| = 7\sqrt{213}/470385792$ (integer witness $S_{AAAB} - 3S_{ABBB} = -4032$).
+    \item At $d = 23$, taking the cyclic generator $g_{23} = R(2) \in \SO(2,\F_{23})$ with $\chi_m(g_{23}) = e^{2\pi i m/24}$, the conjugate pair $m \in \{8, 16\}$ (order $3$ in the twisted labeling $U_R$; order $6$, $m_{\mathrm{Weil}} \in \{4, 20\}$, in the canonical Weil labeling $\mathcal{W}$) yields exact circularly symmetric MUS states ($P_+ = P_- = 1/12$) that strictly fail MUB-balancedness at the third probability moment, with $|\Delta_3| = \sqrt{69}/8832$.
+    \item At $d = 71$, taking the cyclic generator $g_{71} = R(9) \in \SO(2,\F_{71})$ with $\chi_m(g_{71}) = e^{2\pi i m/72}$, the conjugate pair $m \in \{12, 60\}$ (order $6$ in $U_R$; order $3$, $m_{\mathrm{Weil}} \in \{24, 48\}$, in $\mathcal{W}$) yields exact circularly symmetric MUS states ($P_+ = P_- = 1/36$) whose third moments coincide ($\Delta_3 = 0$) while strictly failing MUB-balancedness at the fourth moment, with $|\Delta_4| = 7\sqrt{213}/470385792$.
   \end{itemize}
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Complete Unconditional Classification in $d = 3$]\label{thm:d3complete}
-Without any symmetry assumption, a pure state $\rho = |\psi\rangle\langle\psi|$ in $\C^3$ is MUB-balanced with respect to the canonical complete set of four MUBs if and only if $\rho \in \{\frac{1}{2}(I_3 - A_{\mathbf{p}_0}) : \mathbf{p}_0 \in \F_3^2\}$. Thus there are exactly nine MUB-balanced pure states in $\C^3$, forming a single Clifford orbit and having common outcome multiset $\{0, 1/2, 1/2\}$ in every basis.
+\begin{theorem}[Independent Radon-Inversion Proof of Complete Classification in $d = 3$]\label{thm:d3complete}
+Without any symmetry assumption, a pure state $\rho = |\psi\rangle\langle\psi|$ in $\C^3$ is MUB-balanced with respect to the canonical complete set of four MUBs if and only if $\rho \in \{\frac{1}{2}(I_3 - A_{\mathbf{p}_0}) : \mathbf{p}_0 \in \F_3^2\}$. Thus there are exactly nine MUB-balanced pure states in $\C^3$, forming a single Clifford orbit with common outcome multiset $\{0, 1/2, 1/2\}$, recovering the classification previously deduced from qutrit SIC-fiducial theory~\cite{ABBD2015} via direct exact Radon inversion over $\F_3^2$.
 \end{theorem}
 
 \begin{table}[t]
 \centering
-\caption{Summary of exact stabilizer orders, orbit cardinalities, and verification coverage across odd prime power dimensions $d = p^n$. Exact rational/integer certificates are checked by \texttt{verify\_zero\_float.py} (L1), $60$-digit cross-checks by \texttt{hp\_check.py} (L2), adversarial negative controls by \texttt{pytest} (L3), and formal proofs by Lean~4.36.0 (L4).}
+\caption{Summary of main results across odd prime power dimensions $d = p^n$.}
 \label{tab:summary}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Regime & Circularly sym. MUS & $|\Stab_{\PEC}(\rho_0)|$ & Orbit $|\PEC\cdot\rho_0|$ & Layers \\
+Regime & Circularly sym. pure states & $|\Stab_{\PEC}(\rho_0)|$ & Orbit $|\PEC\cdot\rho_0|$ & Key Result \\
 \midrule
-$d = 3$ & Unique ($\rho_0$, Hesse) & $48$ (exception) & $9$ (unconditional) & L1-L4 \\
-$d = p^n \equiv 3 \pmod 4$, $d \ge 7$ & $\rho_0$ + extra ($d{=}23, 71$) & $4(d+1)$ & $d^3(d-1)/2$ & L1-L4 \\
-$d = 5, 9$ ($\equiv 1 \pmod 4$) & None (non-isotropic split) & N/A & N/A & L1-L4 \\
-$d = p^n \equiv 1 \pmod 4$, $d \ge 13$ & None (CS obstruction) & N/A & N/A & L1-L4 \\
+$d = 3$ & $3$ states (only $\rho_0$ is MUS) & $48$ (boundary) & $9$ (complete) & Thms~\ref{thm:stabilizer}, \ref{thm:d3complete} \\
+$d = p^n \equiv 3 \pmod 4$, $d \ge 7$ & $d$ states ($\rho_0$ unique $O^{\pm}$-inv.) & $4(d+1)$ & $d^3(d-1)/2$ & Thms~\ref{thm:stabilizer}, \ref{thm:d3mod4} \\
+$d = 5, 9$ ($\equiv 1 \pmod 4$) & Zero MUS / MUB-balanced & N/A & N/A & Thm~\ref{thm:d1mod4} \\
+$d = p^n \equiv 1 \pmod 4$, $d \ge 13$ & Zero MUS / MUB-balanced & N/A & N/A & Thm~\ref{thm:d1mod4} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Discrete Phase Space and Extended Clifford Covariance}\label{sec:prelim}
+\section{Discrete Phase Space and Restricted Extended Clifford Covariance}\label{sec:prelim}
 
-We recall the standard discrete Wigner formalism over an odd prime power field $\F_d$ ($d = p^n$, $p$ odd)~\cite{Wootters1987,GHW2004,Gross2006,Appleby2009,ASSW2014}. Fix an orthonormal computational basis $\{|q\rangle : q \in \F_d\}$ of $\C^d$. For $\mathbf{p} = (p_1, p_2) \in \F_d^2$, define the shift and phase operators $X_{p_1}|q\rangle = |q + p_1\rangle$, $Z_{p_2}|q\rangle = \omega^{\tr(p_2 q)}|q\rangle$, and the Weyl displacement operator
-\begin{equation}
-  D_{(p_1,p_2)} = \omega^{-\tr(2^{-1}p_1 p_2)} X_{p_1} Z_{p_2},
+We recall the discrete Wigner formalism over an odd prime power field $\F_d$ ($d = p^n$, $p$ odd)~\cite{Wootters1987,GHW2004,Gross2006,Appleby2009,ASSW2014}. Fix an orthonormal computational basis $\{|q\rangle : q \in \F_d\}$ of $\C^d$. For $\mathbf{p} = (p_1, p_2) \in \F_d^2$, define $X_{p_1}|q\rangle = |q + p_1\rangle$, $Z_{p_2}|q\rangle = \omega^{\tr(p_2 q)}|q\rangle$, and the Weyl displacement operator in the standard positive phase convention~\cite{Appleby2009}
+\begin{equation}\label{eq:weyl_disp}
+  D_{(p_1,p_2)} = \omega^{+\tr(2^{-1}p_1 p_2)} X_{p_1} Z_{p_2},
 \end{equation}
-where $2^{-1} \in \F_p \subseteq \F_d$. The parity operator $A_{\mathbf{0}} = \sum_{q \in \F_d} |-q\rangle\langle q|$ and the displaced phase-point operators $A_{\mathbf{p}} = D_{\mathbf{p}} A_{\mathbf{0}} D_{\mathbf{p}}^\dagger$ are Hermitian involutions satisfying $\Tr(A_{\mathbf{p}}) = 1$ and $\Tr(A_{\mathbf{p}} A_{\mathbf{q}}) = d\,\delta_{\mathbf{p},\mathbf{q}}$. Any density matrix $\rho$ expands uniquely as $\rho = \sum_{\mathbf{p}\in\F_d^2} W_\rho(\mathbf{p}) A_{\mathbf{p}}$ with real discrete Wigner function $W_\rho(\mathbf{p}) = \frac{1}{d}\Tr(A_{\mathbf{p}}\rho)$, satisfying $\sum_{\mathbf{p}} W_\rho(\mathbf{p}) = 1$ and $\sum_{\mathbf{p}} W_\rho(\mathbf{p})^2 = \frac{1}{d}\Tr(\rho^2)$.
+which obeys $D_{\mathbf{p}}^\dagger = D_{-\mathbf{p}}$. The parity operator $A_{\mathbf{0}} = \sum_{q \in \F_d} |-q\rangle\langle q|$ and displaced phase-point operators $A_{\mathbf{p}} = D_{\mathbf{p}} A_{\mathbf{0}} D_{\mathbf{p}}^\dagger$ have matrix elements $\langle x | A_{(q,r)} | y \rangle = \delta_{x+y,\,2q}\,\omega^{\tr(r(x-y))}$, forming Hermitian involutions with $\Tr(A_{\mathbf{p}}) = 1$ and $\Tr(A_{\mathbf{p}} A_{\mathbf{q}}) = d\,\delta_{\mathbf{p},\mathbf{q}}$. Every density matrix $\rho$ expands uniquely as $\rho = \sum_{\mathbf{p}\in\F_d^2} W_\rho(\mathbf{p}) A_{\mathbf{p}}$ with $W_\rho(\mathbf{p}) = \frac{1}{d}\Tr(A_{\mathbf{p}}\rho) \in \R$, satisfying $\sum_{\mathbf{p}} W_\rho(\mathbf{p}) = 1$ and $\sum_{\mathbf{p}} W_\rho(\mathbf{p})^2 = \frac{1}{d}\Tr(\rho^2)$.
 
-The $d+1$ striations of $\F_d^2$ are the partitions of $\F_d^2$ into $d$ parallel affine lines: the vertical striation $\mu = \infty$ consisting of lines $p_1 = b$ ($b \in \F_d$), and for each slope $m \in \F_d$ the striation $\mu = m$ consisting of lines $p_2 = m p_1 + b$ ($b \in \F_d$). The operators $P_L = \frac{1}{d}\sum_{\mathbf{p}\in L} A_{\mathbf{p}}$ over the $d$ lines $L$ of a striation $\mu$ form the rank-$1$ eigenprojectors of the $\mu$-th MUB, and the outcome probability on line $L$ is the Radon marginal $p_L = \Tr(P_L \rho) = \sum_{\mathbf{p}\in L} W_\rho(\mathbf{p})$. Conversely, since every point $\mathbf{p}_0 \in \F_d^2$ lies on exactly one line $L_{\mu}(\mathbf{p}_0)$ in each of the $d+1$ striations and any two distinct lines from different striations intersect in a single point, summing $p_{L_\mu(\mathbf{p}_0)}$ over all $\mu \in \mathbb{P}^1(\F_d)$ counts $W_\rho(\mathbf{p}_0)$ with multiplicity $d+1$ and every other point with multiplicity $1$, yielding the exact Radon inversion formula
+The $d+1$ striations of $\F_d^2$ are the vertical striation $\mu = \infty$ (lines $p_1 = b$) and, for each slope $m \in \F_d$, the striation $\mu = m$ (lines $p_2 = m p_1 + b$). The line operators $P_L = \frac{1}{d}\sum_{\mathbf{p}\in L} A_{\mathbf{p}}$ across the $d$ lines of striation $\mu$ form the rank-$1$ projectors of the $\mu$-th MUB, with outcome probability $p_L = \Tr(P_L \rho) = \sum_{\mathbf{p}\in L} W_\rho(\mathbf{p})$. Summing over the $d+1$ lines $L_\mu(\mathbf{p}_0)$ through $\mathbf{p}_0 \in \F_d^2$ gives the exact Radon inversion formula
 \begin{equation}\label{eq:radon_inv}
   W_\rho(\mathbf{p}_0) = \frac{1}{d}\left(\sum_{\mu \in \mathbb{P}^1(\F_d)} p_{L_\mu(\mathbf{p}_0)} - 1\right).
 \end{equation}
 
-The projective unitary Clifford group $\PC(d) = \mathrm{C}(d)/U(1)$ is isomorphic to the affine symplectic group $\F_d^2 \rtimes \SL(2,\F_d)$ of order $d^3(d^2-1)$, acting covariantly via $U_{A,\mathbf{b}} A_{\mathbf{p}} U_{A,\mathbf{b}}^\dagger = A_{A\mathbf{p}+\mathbf{b}}$~\cite{Gross2006,Appleby2009}. Adjoining the anti-unitary complex conjugation $J$ in the computational basis $\{|q\rangle\}$, we compute directly
+The restricted projective unitary Clifford group $\PC(d)$ is isomorphic to $\F_d^2 \rtimes \SL(2,\F_d)$ of order $d^3(d^2-1)$, acting covariantly via $U_{A,\mathbf{b}} A_{\mathbf{p}} U_{A,\mathbf{b}}^\dagger = A_{A\mathbf{p}+\mathbf{b}}$~\cite{Gross2006,Appleby2009,Zhu2015}. Adjoining anti-unitary complex conjugation $J$ in the computational basis $\{|q\rangle\}$ gives
 \begin{equation}
-  J D_{(p_1,p_2)} J^{-1} = \omega^{+\tr(2^{-1}p_1 p_2)} X_{p_1} Z_{-p_2} = D_{(p_1,-p_2)}, \qquad J A_{\mathbf{0}} J^{-1} = A_{\mathbf{0}},
+  J D_{(p_1,p_2)} J^{-1} = \omega^{-\tr(2^{-1}p_1 p_2)} X_{p_1} Z_{-p_2} = D_{(p_1,-p_2)}, \qquad J A_{\mathbf{0}} J^{-1} = A_{\mathbf{0}},
 \end{equation}
-hence $J A_{\mathbf{p}} J^{-1} = A_{K\mathbf{p}}$ with $K = \operatorname{diag}(1,-1)$ ($\det K = -1$). Thus the projective extended Clifford group $\PEC(d)$ satisfies $\PEC(d) \cong \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$ of exact order $2d^3(d^2-1)$. For any anti-unitary $V_{A,\mathbf{b}} \in \PEC(d)$ ($\det A = -1$), Hermiticity of $A_{\mathbf{p}}$ and $\rho$ implies $\Tr(A_{\mathbf{q}}\rho) \in \R$, so
+hence $J A_{\mathbf{p}} J^{-1} = A_{K\mathbf{p}}$ with $K = \operatorname{diag}(1,-1)$ ($\det K = -1$). Thus the restricted projective extended Clifford group satisfies $\PEC(d) \cong \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$ of order $2d^3(d^2-1)$. For any anti-unitary $V_{A,\mathbf{b}} \in \PEC(d)$ ($\det A = -1$), Hermiticity of $A_{\mathbf{p}}$ and $\rho$ gives $\Tr(A_{\mathbf{q}}\rho) \in \R$, so
 \begin{equation}
   W_{V_{A,\mathbf{b}}\rho V_{A,\mathbf{b}}^{-1}}(\mathbf{p})
   = \frac{1}{d}\overline{\Tr\bigl(V_{A,\mathbf{b}}^{-1} A_{\mathbf{p}} V_{A,\mathbf{b}} \rho\bigr)}
   = \frac{1}{d}\Tr\bigl(A_{A^{-1}(\mathbf{p}-\mathbf{b})}\rho\bigr)
   = W_\rho\bigl(A^{-1}(\mathbf{p}-\mathbf{b})\bigr).
 \end{equation}
-Consequently, for every $(A,\mathbf{b}) \in \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$ (unitary or anti-unitary),
+Therefore, for every $(A,\mathbf{b}) \in \F_d^2 \rtimes \SL^{\pm}(2,\F_d)$ (unitary or anti-unitary),
 \begin{equation}\label{eq:stab_equiv}
   V_{A,\mathbf{b}} \rho V_{A,\mathbf{b}}^{-1} = \rho
   \iff
   W_\rho(A\mathbf{p} + \mathbf{b}) = W_\rho(\mathbf{p}) \quad \text{for all } \mathbf{p} \in \F_d^2.
 \end{equation}
-This action is faithful: if $V_{A,\mathbf{b}}$ acts trivially on all $A_{\mathbf{p}}$, then $A\mathbf{p}+\mathbf{b}=\mathbf{p}$ for all $\mathbf{p}$ forces $(A,\mathbf{b}) = (I_2,\mathbf{0})$, and because $\{A_{\mathbf{p}}\}$ spans $M_d(\C)$ no anti-unitary can commute with $i I_d$, while a unitary commuting with all $M_d(\C)$ is a scalar multiple of $I_d$.
+This action is faithful: if $V_{A,\mathbf{b}}$ fixes every $A_{\mathbf{p}}$ by conjugation, then $A\mathbf{p}+\mathbf{b} = \mathbf{p}$ for all $\mathbf{p} \in \F_d^2$ forces $(A,\mathbf{b}) = (I_2,\mathbf{0})$; since $\det I_2 = +1 \neq -1$, $V_{A,\mathbf{b}}$ must be unitary (not anti-unitary), and as a unitary commuting with the spanning set $\{A_{\mathbf{p}}\}$ of $M_d(\C)$ it is a scalar multiple of $I_d$, i.e., trivial in $\PEC(d)$.
 
-We also record the standard quadratic Gauss sum over $\F_d$:
-\begin{equation}
-  G(c) := \sum_{u \in \F_d} \omega^{\tr(c u^2)} = \eta(c)\,G(1) \quad (c \in \F_d^*), \qquad |G(1)|^2 = d.
-\end{equation}
-For $d \equiv 3 \pmod 4$, $\eta(-1) = -1$ gives $\overline{G(c)} = G(-c) = -G(c)$, so $G(c) \in i\R$ and $G(1)^2 = -d$. For $d \equiv 1 \pmod 4$, $\eta(-1) = +1$ gives $\overline{G(c)} = G(c) \in \R$ and $G(1)^2 = +d$.
+Finally, recall the quadratic Gauss sum over $\F_d$: $G(c) := \sum_{u \in \F_d} \omega^{\tr(c u^2)} = \eta(c) G(1)$ for $c \in \F_d^*$, with $|G(1)|^2 = d$ and $G(1)^2 = \eta(-1)d$~\cite[Lemma~3]{Appleby2009}. For $d \equiv 3 \pmod 4$, $\eta(-1) = -1$ gives $G(c) \in i\R$ and $G(1)^2 = -d$ (with $G(1) = i\sqrt{p}$ for prime $p \equiv 3 \pmod 4$). For $d \equiv 1 \pmod 4$, $\eta(-1) = +1$ gives $G(c) \in \R$ and $G(1)^2 = +d$.
 
-\section{Proof of Theorem~\texorpdfstring{\ref{thm:stabilizer}}{1}: Exact Extended Clifford Stabilizers}\label{sec:thm1}
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:stabilizer}}{1}: Exact Restricted Extended Clifford Stabilizers}\label{sec:thm1}
 
-Let $d = p^n \equiv 3 \pmod 4$. For $r \in \F_d$, define the character sum
-\begin{equation}
-  S(r) := \sum_{x \in \F_d^*} \eta(x^2 + 1)\,\omega^{\tr(xr)}.
-\end{equation}
-Note that $x^2 + 1 \neq 0$ for all $x \in \F_d$ because $-1$ is a quadratic non-residue in $\F_d$, and $S(-r) = S(r) \in \R$ because $\eta((-x)^2+1) = \eta(x^2+1)$.
+Let $d = p^n \equiv 3 \pmod 4$, and define $S(r) := \sum_{x \in \F_d^*} \eta(x^2 + 1)\,\omega^{\tr(xr)}$ for $r \in \F_d$. Since $-1$ is a quadratic non-residue in $\F_d$, $x^2 + 1 \neq 0$ for all $x \in \F_d$, and substituting $x \mapsto -x$ gives $S(-r) = S(r) \in \R$.
 
-\begin{lemma}[Exact Jacobsthal Count and Circle Cardinalities]\label{lem:jacobsthal}
+\begin{lemma}[Jacobsthal Count and Circle Cardinalities]\label{lem:jacobsthal}
 For every odd prime power $d = p^n \equiv 3 \pmod 4$:
 \begin{enumerate}
-  \item $S(0) = \sum_{x\in\F_d^*} \eta(x^2+1) = -2$, and the positivity count $N_+ := |\{x \in \F_d^* : \eta(x^2+1) = +1\}|$ equals $(d-3)/2$.
-  \item For every $\epsilon \in \F_d^*$, the circle $C_\epsilon = \{(a,c) \in \F_d^2 : a^2 + c^2 = \epsilon\}$ has exact cardinality $d+1$.
-  \item The group $O^{\pm}(2,\F_d) = \{A \in \SL^{\pm}(2,\F_d) : A^T A = \pm I_2\}$ has exact order $4(d+1)$, with $2(d+1)$ matrices of determinant $+1$ and $2(d+1)$ of determinant $-1$.
+  \item $S(0) = \sum_{x\in\F_d^*} \eta(x^2+1) = -2$, and $N_+ := |\{x \in \F_d^* : \eta(x^2+1) = +1\}| = (d-3)/2$.
+  \item For every $\epsilon \in \F_d^*$, the circle $C_\epsilon = \{(a,c) \in \F_d^2 : a^2 + c^2 = \epsilon\}$ has cardinality $d+1$.
+  \item The group $O^{\pm}(2,\F_d) = \{A \in \SL^{\pm}(2,\F_d) : A^T A = \pm I_2\}$ has exact order $4(d+1)$, with $2(d+1)$ elements of determinant $+1$ and $2(d+1)$ of determinant $-1$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(1) The equation $y^2 - x^2 = 1$ in $\F_d^2$ rewrites as $(y-x)(y+x) = 1$, which has exactly $d-1$ solutions because $u = y+x \in \F_d^*$ uniquely determines $y-x = u^{-1}$ and hence $(x,y)$ (as $2$ is invertible). Counting solutions by $x \in \F_d$ gives $d - 1 = \sum_{x\in\F_d} (1 + \eta(x^2+1)) = d + \sum_{x\in\F_d} \eta(x^2+1)$, so $\sum_{x\in\F_d}\eta(x^2+1) = -1$. Subtracting the $x = 0$ term $\eta(1) = +1$ gives $S(0) = -2$. Since $\eta(x^2+1) \in \{\pm 1\}$ for all $x \in \F_d^*$, $N_+ + N_- = d - 1$ and $N_+ - N_- = -2$, so $N_+ = (d-3)/2$.
+(1) The equation $y^2 - x^2 = 1$ rewrites as $(y-x)(y+x) = 1$, which has $d-1$ solutions in $\F_d^2$ since $u = y+x \in \F_d^*$ uniquely determines $y-x = u^{-1}$ and $(x,y)$. Counting by $x$ gives $d - 1 = \sum_{x\in\F_d}(1 + \eta(x^2+1)) = d + \sum_{x\in\F_d}\eta(x^2+1)$, so $\sum_{x\in\F_d}\eta(x^2+1) = -1$. Subtracting $\eta(1) = 1$ at $x=0$ yields $S(0) = -2$. Since $\eta(x^2+1) \in \{\pm 1\}$ for all $x \in \F_d^*$, $N_+ + N_- = d-1$ and $N_+ - N_- = -2$ give $N_+ = (d-3)/2$.
 
-(2) Since $-1$ is a non-square in $\F_d$, the quadratic extension $\F_{d^2} = \F_d[i]$ ($i^2 = -1$) has multiplicative norm $N(a+ci) = (a+ci)^{d+1} = a^2 + c^2$. Because $\F_{d^2}^*$ is cyclic of order $d^2-1$, the homomorphism $N: \F_{d^2}^* \to \F_d^*$ is surjective with kernel of order $(d^2-1)/(d-1) = d+1$, so $|N^{-1}(\epsilon)| = d+1$ for every $\epsilon \in \F_d^*$.
+(2) In the quadratic extension $\F_{d^2} = \F_d[i]$ ($i^2 = -1$, $i^d = -i$), the surjective multiplicative norm $N: \F_{d^2}^* \to \F_d^*$, $N(a+ci) = (a+ci)^{d+1} = a^2 + c^2$, has kernel of order $(d^2-1)/(d-1) = d+1$, so every fiber $C_\epsilon = N^{-1}(\epsilon)$ has cardinality $d+1$.
 
-(3) Write $A = \bigl(\begin{smallmatrix} a & b \\ c & e \end{smallmatrix}\bigr) \in \SL^{\pm}(2,\F_d)$. If $A^T A = \epsilon I_2$ ($\epsilon \in \{+1, -1\}$), then $a^2 + c^2 = \epsilon$, $b^2 + e^2 = \epsilon$, and $ab + ce = 0$. Since $(a,c) \neq (0,0)$, orthogonality forces $(b,e) = \lambda(-c,a)$ for some $\lambda \in \F_d^*$, and $\lambda^2(a^2+c^2) = \epsilon$ gives $\lambda \in \{+1, -1\}$. Then $\det A = \lambda(a^2+c^2) = \lambda\epsilon \in \{+1,-1\}$. Because $+1 \neq -1$ in odd characteristic, the four pairs $(\epsilon, \lambda) \in \{\pm 1\}^2$ produce four pairwise disjoint sets of cardinality $|C_\epsilon| = d+1$, two with $\det A = +1$ and two with $\det A = -1$, for total order $4(d+1)$.
+(3) Write $A = \bigl(\begin{smallmatrix} a & b \\ c & e \end{smallmatrix}\bigr)$ with $A^T A = \epsilon I_2$ ($\epsilon \in \{\pm 1\}$). Then $a^2 + c^2 = \epsilon$, $b^2 + e^2 = \epsilon$, and $ab + ce = 0$. Since $(a,c) \neq (0,0)$, orthogonality forces $(b,e) = \lambda(-c,a)$ with $\lambda^2 = 1$, so $\lambda \in \{\pm 1\}$ and $\det A = \lambda\epsilon \in \{\pm 1\}$. Because $+1 \neq -1$ in odd characteristic, the four pairs $(\epsilon,\lambda) \in \{\pm 1\}^2$ yield four disjoint sets of size $|C_\epsilon| = d+1$, two with $\det A = +1$ and two with $\det A = -1$, for total order $4(d+1)$.
 \end{proof}
 
 \begin{lemma}[Two-Dimensional Quadratic Gauss Sums for $d \equiv 3 \pmod 4$]\label{lem:2d_gauss}
-Let $d = p^n \equiv 3 \pmod 4$ and let $K \in M_2(\F_d)$ be a symmetric $2 \times 2$ matrix. Set $\Sigma(K) := \sum_{\mathbf{p}\in\F_d^2} \omega^{\tr(\mathbf{p}^T K \mathbf{p})}$. Then:
+Let $d = p^n \equiv 3 \pmod 4$ and let $K \in M_2(\F_d)$ be symmetric. Set $\Sigma(K) := \sum_{\mathbf{p}\in\F_d^2} \omega^{\tr(\mathbf{p}^T K \mathbf{p})}$. Then
 \begin{equation}
   \Sigma(K) =
   \begin{cases}
@@ -225,222 +218,190 @@ Let $d = p^n \equiv 3 \pmod 4$ and let $K \in M_2(\F_d)$ be a symmetric $2 \time
 \end{lemma}
 
 \begin{proof}
-Since $d$ is odd, every symmetric $2 \times 2$ matrix $K$ over $\F_d$ is congruent via some $T \in \GL(2,\F_d)$ to a diagonal matrix $T^T K T = \operatorname{diag}(u_1, u_2)$. Reindexing $\mathbf{p} = T\mathbf{q}$ leaves $\Sigma(K)$ invariant: $\Sigma(K) = \bigl(\sum_{q_1} \omega^{\tr(u_1 q_1^2)}\bigr)\bigl(\sum_{q_2} \omega^{\tr(u_2 q_2^2)}\bigr)$. If $u_1 = u_2 = 0$, this is $d^2$. If $\operatorname{rank}(K) = 1$ (say $u_1 = u \neq 0$, $u_2 = 0$), this is $d\,G(u)$, which lies in $i\R$ because $\overline{G(u)} = G(-u) = \eta(-1)G(u) = -G(u)$. If $\operatorname{rank}(K) = 2$, then $u_1 u_2 = (\det T)^2 \det K$ has $\eta(u_1 u_2) = \eta(\det K)$, so $\Sigma(K) = G(u_1)G(u_2) = \eta(u_1 u_2)G(1)^2 = -d\,\eta(\det K)$.
+In odd characteristic, $K$ is congruent via $T \in \GL(2,\F_d)$ to $\operatorname{diag}(u_1,u_2)$, leaving $\Sigma(K) = G(u_1)G(u_2)$ invariant (with $G(0) = d$). Rank $0$ gives $d^2$; rank $1$ gives $d\,G(u) \in i\R$; rank $2$ gives $\eta(u_1 u_2)G(1)^2 = -d\,\eta(\det K)$ since $u_1 u_2 = (\det T)^2\det K$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:stabilizer}]
-By~\eqref{eq:stab_equiv}, $(A,\mathbf{b}) \in \Stab_{\PEC(d)}(\rho_0)$ if and only if $W_0(A\mathbf{p} + \mathbf{b}) = W_0(\mathbf{p})$ for all $\mathbf{p} \in \F_d^2$.
+By~\eqref{eq:stab_equiv}, $(A,\mathbf{b}) \in \Stab_{\PEC(d)}(\rho_0)$ if and only if $W_0(A\mathbf{p}+\mathbf{b}) = W_0(\mathbf{p})$ for all $\mathbf{p} \in \F_d^2$.
 
-\textbf{Step 1: Uniqueness of the origin ($\mathbf{b} = \mathbf{0}$).}
-By Lemma~\ref{lem:jacobsthal}(1), $S(0) = -2$, so
-\begin{equation}
-  W_0(\mathbf{0}) = \frac{1 - d - 2}{d(d+1)} = -\frac{1}{d}.
-\end{equation}
-For every $\mathbf{p} \in \F_d^2 \setminus \{\mathbf{0}\}$, the triangle inequality gives $|S(Q(\mathbf{p}))| \le d - 1$, hence
+\textbf{Step 1: $\mathbf{b} = \mathbf{0}$.}
+By Lemma~\ref{lem:jacobsthal}(1), $W_0(\mathbf{0}) = (1 - d - 2)/(d(d+1)) = -1/d$. For every $\mathbf{p} \neq \mathbf{0}$, $|S(Q(\mathbf{p}))| \le d - 1$ yields
 \begin{equation}\label{eq:W0_bound}
-  |W_0(\mathbf{p})| = \frac{|1 + S(Q(\mathbf{p}))|}{d(d+1)} \le \frac{1 + (d-1)}{d(d+1)} = \frac{1}{d+1} < \frac{1}{d} = |W_0(\mathbf{0})|.
+  |W_0(\mathbf{p})| = \frac{|1 + S(Q(\mathbf{p}))|}{d(d+1)} \le \frac{1}{d+1} < \frac{1}{d} = |W_0(\mathbf{0})|.
 \end{equation}
-Therefore $\mathbf{p} = \mathbf{0}$ is the unique point in $\F_d^2$ where $W_0$ attains the value $-1/d$. Any $(A,\mathbf{b})$ preserving $W_0$ must fix $\mathbf{0}$, forcing $\mathbf{b} = \mathbf{0}$.
+Thus $\mathbf{0}$ is the unique point where $W_0$ attains $-1/d$, forcing $\mathbf{b} = \mathbf{0}$.
 
 \textbf{Step 2: Sufficiency of $O^{\pm}(2,\F_d)$.}
-If $A \in O^{\pm}(2,\F_d)$, then $Q(A\mathbf{p}) = \mathbf{p}^T (A^T A)\mathbf{p} = \pm Q(\mathbf{p})$. Since $S(-r) = S(r)$ for all $r \in \F_d$, we have $W_0(A\mathbf{p}) = W_0(\mathbf{p})$ for all $\mathbf{p} \in \F_d^2$. Thus $O^{\pm}(2,\F_d) \subseteq \Stab_{\PEC(d)}(\rho_0)$.
+If $A \in O^{\pm}(2,\F_d)$, then $Q(A\mathbf{p}) = \pm Q(\mathbf{p})$ and $S(-r) = S(r)$ imply $W_0(A\mathbf{p}) = W_0(\mathbf{p})$ for all $\mathbf{p} \in \F_d^2$.
 
-\textbf{Step 3: Sharp exception at $d = 3$.}
-When $d = 3$, $\F_3^* = \{1, 2\}$ and $\eta(x^2+1) = \eta(2) = -1$ for both $x \in \F_3^*$. Thus for every $r \in \F_3^*$, $S(r) = -(\omega^r + \omega^{2r}) = +1$. Moreover, $Q(\mathbf{p}) = p_1^2 + p_2^2 \neq 0$ for all $\mathbf{p} \neq \mathbf{0}$ in $\F_3^2$. Consequently, $W_0(\mathbf{p}) = (1 + 1)/(3 \cdot 4) = 1/6$ is constant on all of $\F_3^2 \setminus \{\mathbf{0}\}$, while $W_0(\mathbf{0}) = -1/3$. Every $A \in \SL^{\pm}(2,\F_3)$ bijects $\F_3^2 \setminus \{\mathbf{0}\}$ onto itself and fixes $\mathbf{0}$, hence stabilizes $W_0$. Therefore $\Stab_{\PEC(3)}(\rho_0) = \SL^{\pm}(2,\F_3)$ of order $2 \cdot 3(3^2-1) = 48$ and $\Stab_{\PC(3)}(\rho_0) = \SL(2,\F_3)$ of order $24$, giving orbit cardinality
-\begin{equation}
-  |\PEC(3)\cdot\rho_0| = \frac{2 \cdot 3^3(3^2-1)}{48} = 9 = \frac{3^3(3^2-1)}{24} = |\PC(3)\cdot\rho_0|.
-\end{equation}
-Since $W_0(\mathbf{0}) = -1/3$ and $W_0(\mathbf{p}) = 1/6$ ($\mathbf{p} \neq \mathbf{0}$), and $\sum_{\mathbf{p}\in\F_3^2} A_{\mathbf{p}} = 3 I_3$, we have $\rho_0 = -\frac{1}{3}A_{\mathbf{0}} + \frac{1}{6}(3I_3 - A_{\mathbf{0}}) = \frac{1}{2}(I_3 - A_{\mathbf{0}})$, whose translates under $\F_3^2$ are precisely the nine states $\frac{1}{2}(I_3 - A_{\mathbf{p}_0})$.
+\textbf{Step 3: Boundary case $d = 3$.}
+For $d = 3$, $\eta(x^2+1) = \eta(2) = -1$ for both $x \in \F_3^*$, so $S(r) = -(\omega^r + \omega^{2r}) = 1$ for all $r \in \F_3^*$. Because $Q(\mathbf{p}) \neq 0$ for $\mathbf{p} \neq \mathbf{0}$, $W_0(\mathbf{p}) = 1/6$ is constant on $\F_3^2 \setminus \{\mathbf{0}\}$ while $W_0(\mathbf{0}) = -1/3$. Every $A \in \SL^{\pm}(2,\F_3)$ stabilizes $W_0$, giving $|\Stab_{\PEC(3)}(\rho_0)| = 48$, $|\Stab_{\PC(3)}(\rho_0)| = 24$, and orbit cardinality $2 \cdot 3^3 \cdot 8 / 48 = 9$, consisting of $\rho_{\mathbf{p}_0} = -\frac{1}{3}A_{\mathbf{p}_0} + \frac{1}{6}(3I_3 - A_{\mathbf{p}_0}) = \frac{1}{2}(I_3 - A_{\mathbf{p}_0})$.
 
 \textbf{Step 4: Necessity of $A \in O^{\pm}(2,\F_d)$ for all $d \ge 7$.}
-Let $d = p^n \equiv 3 \pmod 4$ with $d \ge 7$, and suppose $A \in \SL^{\pm}(2,\F_d)$ stabilizes $W_0$. Set $M := A^T A$; then $M^T = M$ and $\det M = (\det A)^2 = 1$. Assume for contradiction that $M \neq \pm I_2$.
-
-Because $W_0(A\mathbf{p}) = W_0(\mathbf{p})$ for all $\mathbf{p} \neq \mathbf{0}$ and $S(0) = S(0)$ at $\mathbf{p} = \mathbf{0}$, we have $S(\mathbf{p}^T M \mathbf{p}) = S(\mathbf{p}^T\mathbf{p})$ for all $\mathbf{p} \in \F_d^2$. For any $y \in \F_d^*$, multiply both sides by $\omega^{-\tr(y\,\mathbf{p}^T\mathbf{p})}$ and sum over $\mathbf{p} \in \F_d^2$:
+Let $d \ge 7$ and suppose $A \in \SL^{\pm}(2,\F_d)$ stabilizes $W_0$. Set $M := A^T A$ ($M^T = M$, $\det M = 1$), and assume for contradiction that $M \neq \pm I_2$. Then $S(\mathbf{p}^T M \mathbf{p}) = S(\mathbf{p}^T\mathbf{p})$ holds for all $\mathbf{p} \in \F_d^2$ (including $\mathbf{p} = \mathbf{0}$). Multiplying by $\omega^{-\tr(y\,\mathbf{p}^T\mathbf{p})}$ for $y \in \F_d^*$ and summing over $\mathbf{p} \in \F_d^2$ gives
 \begin{equation}\label{eq:gauss_inv}
   \sum_{x \in \F_d^*} \eta(x^2+1)\,\Sigma(xM - yI_2)
   = \sum_{x \in \F_d^*} \eta(x^2+1)\,\Sigma\bigl((x - y)I_2\bigr).
 \end{equation}
-We evaluate the right-hand side directly using Lemma~\ref{lem:2d_gauss}. At $x = y$, $(x-y)I_2 = 0$ contributes $d^2\eta(y^2+1)$. For every $x \in \F_d^* \setminus \{y\}$, $\det((x-y)I_2) = (x-y)^2$ is a nonzero square, so $\Sigma((x-y)I_2) = -d$. Summing and using $S(0) = -2$ from Lemma~\ref{lem:jacobsthal}(1) gives
-\begin{align}
-  \mathrm{RHS}(y) &= d^2\eta(y^2+1) - d\bigl(S(0) - \eta(y^2+1)\bigr) \nonumber \\
-                  &= d(d+1)\eta(y^2+1) + 2d \in \R.
-\end{align}
-Now consider the left-hand side of~\eqref{eq:gauss_inv}. Could $xM - yI_2 = 0$ for some $x, y \in \F_d^*$? If so, $M = (y/x)I_2$, and taking determinants gives $1 = \det M = (y/x)^2$, forcing $y/x = \pm 1$ and $M = \pm I_2$, contrary to hypothesis. Thus $xM - yI_2 \neq 0$ for all $x, y \in \F_d^*$. By Lemma~\ref{lem:2d_gauss}, every rank-$1$ matrix $xM - yI_2$ contributes a purely imaginary term $d\,G(u) \in i\R$ with zero real part, while every rank-$2$ matrix contributes $-d\,\eta(\det(xM - yI_2)) \in \{\pm d\}$. Taking real parts of $\mathrm{LHS}(y)$ therefore yields
+On the right-hand side, Lemma~\ref{lem:2d_gauss} gives $d^2\eta(y^2+1)$ at $x = y$ and $-d\,\eta(x^2+1)$ for each $x \in \F_d^* \setminus \{y\}$ (since $\det((x-y)I_2) = (x-y)^2$ is a nonzero square). Using $S(0) = -2$,
 \begin{equation}
-  \RePart\,\mathrm{LHS}(y) = \sum_{\substack{x \in \F_d^* \\ \det(xM - yI_2) \neq 0}} \eta(x^2+1)\bigl(-d\,\eta(\det(xM - yI_2))\bigr) \le d(d-1),
+  \mathrm{RHS}(y) = d^2\eta(y^2+1) - d\bigl(-2 - \eta(y^2+1)\bigr) = d(d+1)\eta(y^2+1) + 2d \in \R.
 \end{equation}
-since there are at most $d-1$ terms, each of absolute value $d$.
-
-Because $d \ge 7$, Lemma~\ref{lem:jacobsthal}(1) guarantees $N_+ = (d-3)/2 \ge 2 \ge 1$, so we may choose $y \in \F_d^*$ with $\eta(y^2+1) = +1$. For this $y$, equating real parts in~\eqref{eq:gauss_inv} yields
+On the left-hand side, $xM - yI_2 = 0$ would imply $M = (y/x)I_2$, hence $1 = \det M = (y/x)^2$ and $M = \pm I_2$, contrary to assumption. Thus every matrix $xM - yI_2$ has rank $1$ or $2$. By Lemma~\ref{lem:2d_gauss}, rank-$1$ terms lie in $i\R$ and vanish upon taking real parts, while each rank-$2$ term has real part $\pm d$:
 \begin{equation}
-  d(d+3) = \mathrm{RHS}(y) = \RePart\,\mathrm{LHS}(y) \le d(d-1),
+  \RePart\,\mathrm{LHS}(y) = \sum_{\substack{x \in \F_d^* \\ \det(xM - yI_2) \neq 0}} \eta(x^2+1)\bigl(-d\,\eta(\det(xM - yI_2))\bigr) \le d(d-1).
 \end{equation}
-a contradiction. Hence $M = A^T A = \pm I_2$, proving $\Stab_{\PEC(d)}(\rho_0) = O^{\pm}(2,\F_d)$ of exact order $4(d+1)$ by Lemma~\ref{lem:jacobsthal}(3). The unitary stabilizer has exact order $2(d+1)$, and by the orbit-stabilizer theorem,
+Because $d \ge 7$, Lemma~\ref{lem:jacobsthal}(1) gives $N_+ = (d-3)/2 \ge 2$, so there exists $y \in \F_d^*$ with $\eta(y^2+1) = +1$. Equating real parts in~\eqref{eq:gauss_inv} for this $y$ yields $d(d+3) \le d(d-1)$, a contradiction. Hence $M = \pm I_2$, $\Stab_{\PEC(d)}(\rho_0) = O^{\pm}(2,\F_d)$ of order $4(d+1)$ by Lemma~\ref{lem:jacobsthal}(3), $\Stab_{\PC(d)}(\rho_0)$ has order $2(d+1)$, and
 \begin{equation}
   |\PEC(d)\cdot\rho_0| = \frac{2d^3(d^2-1)}{4(d+1)} = \frac{d^3(d-1)}{2} = \frac{d^3(d^2-1)}{2(d+1)} = |\PC(d)\cdot\rho_0|. \qedhere
 \end{equation}
 \end{proof}
 
 \begin{remark}
-Figure~\ref{fig:fig1}(a) illustrates the sharp bifurcation between $d = 3$ and $d \ge 7$. Notice how the proof simultaneously explains \emph{why} $d = 3$ is the unique exception: the positivity count $N_+ = (d-3)/2$ vanishes if and only if $d = 3$. In Lean~4.36.0 (\texttt{FiniteFieldCerts.lean}) and \texttt{verify\_zero\_float.py}, we also perform an exhaustive check over all elements of $\SL^{\pm}(2,\F_d)$ for $d \in \{3, 7\}$ (and $d = 11$ in Layer~1), as well as the non-prime prime power $d = 27 = 3^3$, confirming every case.
+Figure~\ref{fig:fig1}(a) illustrates the $d = 3$ vs $d \ge 7$ bifurcation. In Appendix~\ref{app:repro}, we also report exhaustive $\SL^{\pm}(2,\F_p)$ stabilizer enumerations for $p \in \{3, 7, 11\}$ in Layer~1 (and $p \in \{3, 7\}$ inside the Lean~4.36.0 kernel), together with exact checks of $S(0)=-2$, $N_+ = 12$, $|C_{\pm 1}| = 28$, and $G(1)^2 = -27$ in $\Z[\omega_3]$ for the non-prime extension $\F_{27} = \F_{3^3}$.
 \end{remark}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_stabilizer_and_d1mod4.pdf}
-\caption{(a) Normalized extended Clifford stabilizer order $|\Stab_{\PEC(d)}(\rho_0)|/[4(d+1)]$ across odd prime powers $d = p^n \equiv 3 \pmod 4$, contrasting the sharp $d=3$ exception (order $48$, orbit size $9$) with exact equality to $1$ for all $d \ge 7$ (Theorem~\ref{thm:stabilizer}). (b) The $E_{\mathrm{inv}}$ Cauchy-Schwarz excess $c_{\mathrm{req}}^2 - a_+(1-a_+)$ for $d = p^n \equiv 1 \pmod 4$ (Theorem~\ref{thm:d1mod4}), displaying the two regimes: $d \in \{5, 9\}$ (obstructed by exact non-isotropic purity splitting) and $d \ge 13$ (obstructed universally by $P(d) > 0$).}
+\caption{(a) Normalized restricted extended Clifford stabilizer order $|\Stab_{\PEC(d)}(\rho_0)|/[4(d+1)]$ across odd prime powers $d = p^n \equiv 3 \pmod 4$, contrasting the $d=3$ boundary case (order $48$, orbit size $9$) with exact equality to $1$ for all $d \ge 7$ (Theorem~\ref{thm:stabilizer}). (b) The $E_{\mathrm{inv}}$ Cauchy-Schwarz excess $c_{\mathrm{req}}^2 - a_+(1-a_+)$ for $d = p^n \equiv 1 \pmod 4$ (Theorem~\ref{thm:d1mod4}), showing the two regimes $d \in \{5, 9\}$ (obstructed by non-isotropic purity splitting) and $d \ge 13$ (obstructed universally by $P(d) > 0$).}
 \label{fig:fig1}
 \end{figure}
 
 \section{Proof of Theorem~\texorpdfstring{\ref{thm:d1mod4}}{2}: Circularly Symmetric Non-Existence for \texorpdfstring{$d \equiv 1 \pmod 4$}{d = 1 mod 4}}\label{sec:thm2}
 
-Let $d = p^n \equiv 1 \pmod 4$. Because $-1$ is a square in $\F_d$, fix $j \in \F_d$ with $j^2 = -1$. Every element of $\SO(2,\F_d) = \{R(a,b) = \bigl(\begin{smallmatrix} a & -b \\ b & a \end{smallmatrix}\bigr) : a^2 + b^2 = 1\}$ has eigenvectors $(1, -j)^T$ and $(1, j)^T$ with eigenvalues $\lambda = a + jb$ and $\lambda^{-1} = a - jb$. Define the symplectic matrix
+Let $d = p^n \equiv 1 \pmod 4$, and fix $j \in \F_d$ with $j^2 = -1$. Every rotation $R(a,b) = \bigl(\begin{smallmatrix} a & -b \\ b & a \end{smallmatrix}\bigr) \in \SO(2,\F_d)$ ($a^2 + b^2 = 1$) has eigenvectors $(1, -j)^T$ and $(1, j)^T$ with eigenvalues $\lambda = a + jb$ and $\lambda^{-1} = a - jb$. The matrix
 \begin{equation}
-  P := \begin{pmatrix} 1 & (2j)^{-1} \\ -j & 2^{-1} \end{pmatrix} \in \SL(2,\F_d) \qquad (\det P = 2^{-1} + 2^{-1} = 1).
+  P := \begin{pmatrix} 1 & (2j)^{-1} \\ -j & 2^{-1} \end{pmatrix} \in \SL(2,\F_d) \qquad (\det P = 1)
 \end{equation}
-Then $P^{-1} R(a,b) P = \operatorname{diag}(\lambda, \lambda^{-1})$, and as $R(a,b)$ ranges over $\SO(2,\F_d)$, $\lambda = a+jb$ ranges bijectively over $\F_d^*$.
+satisfies $P^{-1} R(a,b) P = \operatorname{diag}(\lambda, \lambda^{-1})$, establishing an isomorphism $\SO(2,\F_d) \cong \F_d^*$ with inverse $a = (\lambda + \lambda^{-1})/2$, $b = (\lambda - \lambda^{-1})/(2j)$.
 
-Let $U_P \in \mathrm{C}(d)$ be a Clifford unitary realizing $P$. Conjugating any pure state $|\psi\rangle$ to $|\phi\rangle := U_P^\dagger |\psi\rangle$ permutes the complete set of $d+1$ MUBs and therefore preserves both the MUS property~\eqref{eq:mus_cond} and MUB-balancedness identically. By covariance, $W_\psi(R\mathbf{p}) = W_\psi(\mathbf{p})$ for all $R \in \SO(2,\F_d)$ holds if and only if
-\begin{equation}\label{eq:torus_inv}
-  W_\phi(\lambda p_1, \lambda^{-1} p_2) = W_\phi(p_1, p_2) \qquad \text{for all } \lambda \in \F_d^*,\; \mathbf{p} \in \F_d^2.
-\end{equation}
-Define the permutation unitaries $V_\lambda |q\rangle := |\lambda q\rangle$ ($\lambda \in \F_d^*$). Direct computation on the computational basis verifies $V_\lambda X_{p_1} V_\lambda^\dagger = X_{\lambda p_1}$, $V_\lambda Z_{p_2} V_\lambda^\dagger = Z_{\lambda^{-1} p_2}$, and $V_\lambda A_{\mathbf{0}} V_\lambda^\dagger = A_{\mathbf{0}}$, whence $V_\lambda A_{(p_1,p_2)} V_\lambda^\dagger = A_{(\lambda p_1, \lambda^{-1} p_2)}$. Therefore~\eqref{eq:torus_inv} holds if and only if $V_\lambda |\phi\rangle\langle\phi| V_\lambda^\dagger = |\phi\rangle\langle\phi|$ for all $\lambda \in \F_d^*$, that is, $|\phi\rangle$ is a simultaneous eigenvector of the abelian group $\{V_\lambda : \lambda \in \F_d^*\}$.
+Conjugating $|\psi\rangle$ to $|\phi\rangle := U_P^\dagger |\psi\rangle$ by a Clifford unitary realizing $P$ permutes the $d+1$ MUBs and preserves the MUS property~\eqref{eq:mus_cond}. Circular symmetry of $|\psi\rangle$ is therefore equivalent to $W_\phi(\lambda p_1, \lambda^{-1} p_2) = W_\phi(p_1, p_2)$ for all $\lambda \in \F_d^*$. Since the permutation unitaries $V_\lambda |q\rangle := |\lambda q\rangle$ obey $V_\lambda X_{p_1} V_\lambda^\dagger = X_{\lambda p_1}$, $V_\lambda Z_{p_2} V_\lambda^\dagger = Z_{\lambda^{-1} p_2}$, and $V_\lambda A_{\mathbf{p}} V_\lambda^\dagger = A_{(\lambda p_1, \lambda^{-1} p_2)}$, this holds if and only if $|\phi\rangle$ is a simultaneous eigenvector of $\{V_\lambda : \lambda \in \F_d^*\}$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:d1mod4}]
-Decompose $\C^d$ into joint eigenspaces of $\{V_\lambda : \lambda \in \F_d^*\}$ using the multiplicative characters $\chi \in \widehat{\F_d^*}$. For each $\chi$, set
+Using the multiplicative characters $\chi \in \widehat{\F_d^*}$, define the orthonormal Mellin basis on $\F_d^*$:
 \begin{equation}
-  |e_\chi\rangle := \frac{1}{\sqrt{d-1}} \sum_{x \in \F_d^*} \chi(x)\,|x\rangle.
+  |e_\chi\rangle := \frac{1}{\sqrt{d-1}} \sum_{x \in \F_d^*} \chi(x)\,|x\rangle, \qquad V_\lambda |e_\chi\rangle = \overline{\chi(\lambda)} |e_\chi\rangle, \qquad V_\lambda |0\rangle = |0\rangle.
 \end{equation}
-Then $V_\lambda |0\rangle = |0\rangle$ and $V_\lambda |e_\chi\rangle = \overline{\chi(\lambda)} |e_\chi\rangle$. Thus $\C^d$ splits into $d-2$ one-dimensional eigenspaces $\C|e_\chi\rangle$ ($\chi \neq \chi_0$, the trivial character) and a single two-dimensional invariant subspace $E_{\mathrm{inv}} := \operatorname{span}\{|0\rangle, |e_{\chi_0}\rangle\}$.
+Thus $\C^d$ decomposes into $d-2$ one-dimensional eigenspaces $\C|e_\chi\rangle$ ($\chi \neq \chi_0$) and one two-dimensional invariant subspace $E_{\mathrm{inv}} := \operatorname{span}\{|0\rangle, |e_{\chi_0}\rangle\}$.
 
 \textbf{Case 1: One-dimensional eigenstates $|\phi\rangle = |e_\chi\rangle$ ($\chi \neq \chi_0$).}
-In the vertical (computational) basis $\mu = \infty$, the outcome probabilities are $p_0^{(\infty)} = 0$ and $p_x^{(\infty)} = 1/(d-1)$ for all $x \in \F_d^*$. Its purity is
-\begin{equation}
-  P_\infty(|e_\chi\rangle) = \frac{1}{d-1} < \frac{2}{d+1} \qquad (\text{since } d + 1 < 2(d-1) \text{ for all } d \ge 5).
-\end{equation}
-Hence no one-dimensional eigenstate satisfies~\eqref{eq:mus_cond}.
+In the computational basis ($\mu = \infty$), $p_0^{(\infty)} = 0$ and $p_x^{(\infty)} = 1/(d-1)$ ($x \neq 0$), so $P_\infty(|e_\chi\rangle) = 1/(d-1) < 2/(d+1)$ since $d+1 < 2(d-1)$ for all $d \ge 5$.
 
-\textbf{Case 2: The two-dimensional subspace $E_{\mathrm{inv}} = \operatorname{span}\{|0\rangle, |e_{\chi_0}\rangle\}$.}
-Up to a global phase, any normalized vector in $E_{\mathrm{inv}}$ takes the form
-\begin{equation}
-  |\phi\rangle = \alpha |0\rangle + \beta |e_{\chi_0}\rangle, \qquad \alpha = \sqrt{a} \ge 0,\quad |\beta|^2 = 1 - a \quad (a \in [0,1]).
-\end{equation}
-Set $c := \RePart(\alpha\beta)$, which satisfies the Cauchy-Schwarz constraint $c^2 \le a(1-a)$.
+\textbf{Case 2: The two-dimensional subspace $E_{\mathrm{inv}}$.}
+Up to global phase, any normalized $|\phi\rangle \in E_{\mathrm{inv}}$ has the form $|\phi\rangle = \alpha|0\rangle + \beta|e_{\chi_0}\rangle$ with $\alpha = \sqrt{a} \ge 0$, $|\beta|^2 = 1 - a$ ($a \in [0,1]$), and $c := \RePart(\alpha\beta)$ satisfying $c^2 \le a(1-a)$.
 
-In the computational basis ($\mu = \infty$), $p_0^{(\infty)} = a$ and $p_x^{(\infty)} = (1-a)/(d-1)$ ($x \neq 0$), so
-\begin{equation}
-  P_\infty(\phi) = a^2 + \frac{(1-a)^2}{d-1} = \frac{d a^2 - 2a + 1}{d-1}.
-\end{equation}
-The MUS condition $P_\infty(\phi) = 2/(d+1)$ becomes $d(d+1)a^2 - 2(d+1)a - (d-3) = 0$, whose discriminant is $4(d+1)^2 + 4d(d+1)(d-3) = 4(d+1)(d-1)^2$. Its two roots are
-\begin{equation}
-  a_\pm = \frac{1 \pm (d-1)/\sqrt{d+1}}{d}.
-\end{equation}
-For all $d \ge 5$, $(d-1)^2 > d+1$, so $a_- < 0$ is impossible, whereas $0 < a_+ < 1$. Thus $a = a_+$ is uniquely forced.
+In the computational basis ($\mu = \infty$), $P_\infty(\phi) = a^2 + (1-a)^2/(d-1) = (d a^2 - 2a + 1)/(d-1)$. Equating $P_\infty(\phi) = 2/(d+1)$ gives $d(d+1)a^2 - 2(d+1)a - (d-3) = 0$, with discriminant $4(d+1)(d-1)^2$ and roots $a_\pm = (1 \pm (d-1)/\sqrt{d+1})/d$. Since $(d-1)^2 > d+1$ for all $d \ge 5$, $a_- < 0$ is inadmissible while $0 < a_+ < 1$, uniquely forcing $a = a_+$.
 
-Next consider the Fourier basis ($\mu = 0$), with basis vectors $|f_m\rangle = d^{-1/2}\sum_{x\in\F_d} \omega^{\tr(mx)}|x\rangle$. Since $\sum_{x\in\F_d^*}\omega^{-\tr(mx)} = -1$ for $m \in \F_d^*$, we obtain
+In the Fourier basis ($\mu = 0$, $|f_m\rangle = d^{-1/2}\sum_{x\in\F_d}\omega^{\tr(mx)}|x\rangle$), the zero-frequency probability is
 \begin{equation}
-  q_0 := |\langle f_0|\phi\rangle|^2 = \frac{a + (d-1)(1-a) + 2\sqrt{d-1}\,c}{d} = \frac{d - 1 - (d-2)a + 2\sqrt{d-1}\,c}{d},
+  q_0 := |\langle f_0|\phi\rangle|^2 = \frac{d - 1 - (d-2)a + 2\sqrt{d-1}\,c}{d},
 \end{equation}
-and $q_m := |\langle f_m|\phi\rangle|^2 = (1 - q_0)/(d-1)$ for all $m \in \F_d^*$. Consequently, $P_0(\phi) = q_0^2 + (1-q_0)^2/(d-1)$ is the identical quadratic function of $q_0 \in [0,1]$, so $P_0(\phi) = 2/(d+1)$ uniquely forces $q_0 = a_+$. Solving for $c$ yields
+and $q_m = (1-q_0)/(d-1)$ for all $m \in \F_d^*$. Thus $P_0(\phi) = 2/(d+1)$ forces $q_0 = a_+$, uniquely determining
 \begin{equation}
   c = c_{\mathrm{req}} := \frac{\sqrt{d-1}}{2}(2a_+ - 1).
 \end{equation}
 
 \textbf{Subcase 2a: Universal Cauchy-Schwarz obstruction for all $d \ge 13$.}
-Writing $s := \sqrt{d+1}$, we have $2a_+ - 1 = (2(d-1)/s - (d-2))/d$ and $a_+(1-a_+) = (d-1)(s + d - 1)(s - 1)/(d^2 s^2)$. Direct algebraic expansion gives the exact identity
+Writing $s := \sqrt{d+1}$, direct expansion gives
 \begin{equation}\label{eq:cs_excess}
   c_{\mathrm{req}}^2 - a_+(1 - a_+) = \frac{d-1}{4d(d+1)}\Bigl(d^2 + d - 8 - 4(d-2)\sqrt{d+1}\Bigr).
 \end{equation}
-Since $d^2 + d - 8 > 0$ for all $d \ge 3$, the right-hand side is strictly positive if and only if $(d^2 + d - 8)^2 > 16(d-2)^2(d+1)$. Setting $m = d - 13$, we factor the exact difference as
+Since $d^2 + d - 8 > 0$ for all $d \ge 3$, positivity is equivalent to $P(d) > 0$, where with $m = d - 13$,
 \begin{equation}\label{eq:cs_poly}
-  P(d) := (d^2 + d - 8)^2 - 16(d-2)^2(d+1) = d(d^3 - 14d^2 + 33d - 16) = d\bigl(m^3 + 25m^2 + 176m + 244\bigr),
+  P(d) := (d^2 + d - 8)^2 - 16(d-2)^2(d+1) = d(d^3 - 14d^2 + 33d - 16) = d\bigl(m^3 + 25m^2 + 176m + 244\bigr) > 0
 \end{equation}
-which is strictly positive for all integers $d \ge 13$ ($m \ge 0$). Hence $c_{\mathrm{req}}^2 > a_+(1-a_+)$ for every $d \ge 13$, violating Cauchy-Schwarz: no state in $E_{\mathrm{inv}}$ can even satisfy $P_\infty = P_0 = 2/(d+1)$.
+for all integers $d \ge 13$ ($m \ge 0$). Thus $P_\infty = P_0 = 2/(d+1)$ is already impossible in $E_{\mathrm{inv}}$ for all $d \ge 13$.
 
-\textbf{Subcase 2b: Exact non-isotropic purity splitting at $d = 5$ and $d = 9$.}
-For $d \in \{5, 9\}$, $P(d) < 0$ so $c_{\mathrm{req}}^2 < a_+(1-a_+)$, leaving (up to complex conjugation of $\beta$) a unique candidate state $|\phi\rangle \in E_{\mathrm{inv}}$ with $P_\infty = P_0 = 2/(d+1)$. We compute its purity $P_r(\phi)$ in every non-isotropic striation $r \in \F_d^*$, whose basis vectors are $|e_m^{(r)}\rangle = d^{-1/2}\sum_{x\in\F_d}\omega^{\tr(rx^2 + mx)}|x\rangle$ ($m \in \F_d$). Completing the square in the Gauss sum gives
+\textbf{Subcase 2b: Non-isotropic purity splitting at $d = 5$ and $d = 9$.}
+For $d \in \{5, 9\}$, $P(d) < 0$ so $c_{\mathrm{req}}^2 < a_+(1-a_+)$, leaving (up to complex conjugation of $\beta$) a unique candidate $|\phi\rangle \in E_{\mathrm{inv}}$ matching $P_\infty = P_0 = 2/(d+1)$. For each $r \in \F_d^*$, the non-isotropic striation of geometric slope $2r$ (which runs bijectively over $\F_d^*$ as $r$ varies over $\F_d^*$) has basis vectors $|e_m^{(2r)}\rangle = d^{-1/2}\sum_{x\in\F_d}\omega^{\tr(rx^2 + mx)}|x\rangle$ ($m \in \F_d$). Completing the square in the Gauss sum yields
 \begin{equation}
   \sum_{x \in \F_d^*} \omega^{-\tr(rx^2 + mx)} = \omega^{\tr((4r)^{-1}m^2)} G(-r) - 1 = \sigma_r\sqrt{d}\,u_m - 1,
 \end{equation}
-where $u_m := \omega^{\tr((4r)^{-1}m^2)}$ and $\sigma_r := \eta(r)\sgn(G(1)) \in \{+1, -1\}$ (since $G(1) = \pm\sqrt{d} \in \R$ for $d \equiv 1 \pmod 4$, and $\sigma_r$ takes both signs equally often as $r$ varies over $\F_d^*$). Hence $\langle e_m^{(r)}|\phi\rangle = A + \sigma_r B_+ u_m$, where
+where $u_m := \omega^{\tr((4r)^{-1}m^2)}$ and $\sigma_r := \eta(r)\sgn(G(1)) \in \{\pm 1\}$ takes both signs equally often as $r$ varies over $\F_d^*$. Hence $\langle e_m^{(2r)}|\phi\rangle = A + \sigma_r B_+ u_m$, where
 \begin{equation}
   A := \frac{1}{\sqrt{d}}\left(\alpha - \frac{\beta}{\sqrt{d-1}}\right), \qquad B_+ := \frac{\beta}{\sqrt{d-1}}.
 \end{equation}
-Evaluating the power sums $Z_k := \sum_{m\in\F_d} u_m^k$ yields $Z_0 = d$, $Z_1 = \sigma_r\sqrt{d}$, and $Z_2 = \eta(2)\sigma_r\sqrt{d}$, all real. Expanding $P_r(\phi) = \sum_{m\in\F_d}(|A|^2 + |B_+|^2 + \sigma_r \bar A B_+ u_m + \sigma_r A \bar B_+ \bar u_m)^2$, every term except $2\sigma_r\RePart((\bar A B_+)^2) Z_2$ is invariant under $\sigma_r \mapsto -\sigma_r$:
+The power sums $Z_k := \sum_{m\in\F_d} u_m^k$ evaluate to $Z_0 = d$, $Z_1 = \sigma_r\sqrt{d}$, and $Z_2 = \eta(2)\sigma_r\sqrt{d}$, all real. Expanding $P_{2r}(\phi) = \sum_{m\in\F_d}(|A|^2 + |B_+|^2 + \sigma_r\bar A B_+ u_m + \sigma_r A\bar B_+ \bar u_m)^2$, every term except $2\RePart((\bar A B_+)^2) Z_2$ is invariant under $\sigma_r \mapsto -\sigma_r$:
 \begin{equation}
-  P_r(\phi) = d(|A|^2+|B_+|^2)^2 + 4(|A|^2+|B_+|^2)\RePart(\bar A B_+)\sqrt{d} + 2d|A|^2|B_+|^2 + 2\sigma_r\eta(2)\sqrt{d}\,\RePart\bigl((\bar A B_+)^2\bigr).
+  P_{2r}(\phi) = d(|A|^2+|B_+|^2)^2 + 4(|A|^2+|B_+|^2)\RePart(\bar A B_+)\sqrt{d} + 2d|A|^2|B_+|^2 + 2\sigma_r\eta(2)\sqrt{d}\,\RePart\bigl((\bar A B_+)^2\bigr).
 \end{equation}
-Because $\sum_{r\in\F_d^*} P_r(\phi) = 2 - P_\infty(\phi) - P_0(\phi) = 2(d-1)/(d+1)$ and $\sum_{r\in\F_d^*} \sigma_r = 0$, the average of $P_r(\phi)$ over $r \in \F_d^*$ is $2/(d+1)$, and therefore the exact splitting from $2/(d+1)$ is
-\begin{equation}
-  P_r(\phi) - \frac{2}{d+1} = 2\sigma_r\eta(2)\sqrt{d}\,\RePart\bigl((\bar A B_+)^2\bigr) = \frac{2\sigma_r\eta(2)}{\sqrt{d}\,(d-1)}\bigl(X^2 - Y^2\bigr),
+Since $\sum_{r\in\F_d^*} P_{2r}(\phi) = 2 - P_\infty - P_0 = 2(d-1)/(d+1)$ and $\sum_{r\in\F_d^*} \sigma_r = 0$, the average of $P_{2r}(\phi)$ over $r \in \F_d^*$ equals $2/(d+1)$, giving the exact splitting
+\begin{equation}\label{eq:noniso_split}
+  P_{2r}(\phi) - \frac{2}{d+1}
+  = \frac{2\sigma_r\eta(2)}{\sqrt{d}\,(d-1)}\bigl(X^2 - Y^2\bigr)
+  = \frac{\sigma_r\eta(2)(d-1)}{d^{3/2}(d+1)}\bigl(d + 4 - 4\sqrt{d+1}\bigr),
 \end{equation}
-where $X := c_{\mathrm{req}} - (1 - a_+)/\sqrt{d-1}$ and $Y^2 := a_+(1 - a_+) - c_{\mathrm{req}}^2$. Direct substitution yields:
+where $X := c_{\mathrm{req}} - (1-a_+)/\sqrt{d-1} = \frac{\sqrt{d-1}}{2}\bigl(\frac{2}{\sqrt{d+1}} - 1\bigr)$ and $Y^2 := a_+(1-a_+) - c_{\mathrm{req}}^2$, so $X^2 - Y^2 = \frac{(d-1)^2}{2d(d+1)}(d + 4 - 4\sqrt{d+1})$. Vanishing of~\eqref{eq:noniso_split} would require $(d+4)^2 = 16(d+1)$, i.e., $d(d-8) = 0$, which never occurs for any odd prime power. Explicitly:
 \begin{align}
-  d = 5\; (\eta(2) = -1):&\quad \left|P_r(\phi) - \frac{1}{3}\right| = \frac{2\sqrt{5}\,(4\sqrt{6} - 9)}{75} > 0 \quad \text{since } (4\sqrt{6})^2 = 96 > 81 = 9^2, \\
-  d = 9\; (\eta(2) = +1):&\quad \left|P_r(\phi) - \frac{1}{5}\right| = \frac{4\,(13 - 4\sqrt{10})}{135} > 0 \quad \text{since } 13^2 = 169 > 160 = (4\sqrt{10})^2.
+  d = 5\; (\eta(2) = -1):&\quad \left|P_{2r}(\phi) - \frac{1}{3}\right| = \frac{2\sqrt{5}\,(4\sqrt{6} - 9)}{75} > 0 \quad (96 > 81), \\
+  d = 9\; (\eta(2) = +1):&\quad \left|P_{2r}(\phi) - \frac{1}{5}\right| = \frac{4\,(13 - 4\sqrt{10})}{135} > 0 \quad (169 > 160).
 \end{align}
-In both cases $P_r(\phi) \neq 2/(d+1)$ strictly for every $r \in \F_d^*$. This eliminates all odd prime powers $d = p^n \equiv 1 \pmod 4$.
+Thus $P_{2r}(\phi) \neq 2/(d+1)$ strictly for all $r \in \F_d^*$, completing the proof for all $d = p^n \equiv 1 \pmod 4$.
 \end{proof}
 
-\section{Proof of Theorem~\texorpdfstring{\ref{thm:d3mod4}}{3}: Weil Classification and MUS Separation for \texorpdfstring{$d \equiv 3 \pmod 4$}{d = 3 mod 4}}\label{sec:thm3}
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:d3mod4}}{3}: Circularly Symmetric States and MUS Separation for \texorpdfstring{$d \equiv 3 \pmod 4$}{d = 3 mod 4}}\label{sec:thm3}
 
 Let $d = p^n \equiv 3 \pmod 4$. Under the isomorphism $\SO(2,\F_d) \xrightarrow{\sim} S^1(\F_{d^2}) := \{z \in \F_{d^2}^* : z^{d+1} = 1\}$, $\bigl(\begin{smallmatrix} a & -b \\ b & a \end{smallmatrix}\bigr) \mapsto a + bi$, the group $\SO(2,\F_d)$ is cyclic of order $d+1$. Every $R \in \SO(2,\F_d) \setminus \{I, -I\}$ is uniquely parametrized by the Cayley transform
 \begin{equation}\label{eq:cayley}
   R(t) = \frac{1}{t^2 + 1}\begin{pmatrix} 1 - t^2 & -2t \\ 2t & 1 - t^2 \end{pmatrix}, \qquad t \in \F_d^*,
 \end{equation}
-which corresponds in $S^1(\F_{d^2})$ to $z(t) = (1-t^2 + 2ti)/(1+t^2) = (1+ti)^2/(1+t^2)$, and obeys $R(-t) = R(t)^{-1}$.
+corresponding in $S^1(\F_{d^2})$ to $z(t) = (1-t^2 + 2ti)/(1+t^2) = (1+ti)^2/(1+t^2)$, with inverse $t = b/(1+a)$ and $R(-t) = R(t)^{-1}$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:d3mod4}]
-\textbf{Part (1): Multiplicity-free Weil decomposition and universal Wigner formula.}
-Recall from the canonical Weil (metaplectic) representation of $\SL(2,\F_d)$ on $\C^d$~\cite{Neuhauser2002,Gross2006,Appleby2009} that on the non-split torus $\SO(2,\F_d)$, the unique phase-canonical linear representation $R \mapsto U_R$ satisfying $U_R A_{\mathbf{p}} U_R^\dagger = A_{R\mathbf{p}}$ and $U_{R_1} U_{R_2} = U_{R_1 R_2}$ has exact character values $\Tr(U_I) = d$ and $\Tr(U_R) = -1$ for all $R \in \SO(2,\F_d) \setminus \{I\}$, with phase-point expansions
+\textbf{Part (1): Quadratic-character twist of the Weil representation and universal Wigner formula.}
+Let $\mathcal{W}: \SL(2,\F_d) \to U(d)$ be the canonical Weil (metaplectic) representation~\cite{Neuhauser2002,Gross2006,Appleby2009}, which implements $\mathcal{W}(A) A_{\mathbf{p}} \mathcal{W}(A)^\dagger = A_{A\mathbf{p}}$. By the non-split torus multiplicity theorem~\cite[Theorem~1.3]{GurevichHadani2007} and the explicit trace formula~\cite[Theorem~5, Eq.~(114)]{Appleby2009}, the canonical restriction $\mathcal{W}|_{\SO(2,\F_d)}$ satisfies $\Tr(\mathcal{W}(I)) = d$ and, for $R \in \SO(2,\F_d) \setminus \{I\}$,
 \begin{equation}
+  \Tr\bigl(\mathcal{W}(R(t))\bigr) = \eta\bigl(\tr_{2\times 2} R(t) - 2\bigr) = \eta\left(-\frac{4t^2}{1+t^2}\right) = -\eta(1+t^2) = -\chi_2(R(t)),
+\end{equation}
+and $\Tr(\mathcal{W}(-I)) = -1 = -\chi_2(-I)$ (since $4 \mid (d+1)$ implies $\chi_2(-I) = (-1)^{(d+1)/2} = +1$). Here we evaluate the unique order-$2$ character $\chi_2(z) = z^{(d+1)/2}$ on $z(t) = u^2/(1+t^2)$ with $u = 1+ti \in \F_{d^2}^*$ ($u^{d+1} = 1+t^2$):
+\begin{equation}\label{eq:chi2_eval}
+  \chi_2(R(t)) = \frac{u^{d+1}}{(1+t^2)^{(d+1)/2}} = (1+t^2)^{-(d-1)/2} = \eta(t^2+1).
+\end{equation}
+Consequently, $\mathcal{W}|_{\SO(2,\F_d)}$ decomposes multiplicity-free into all characters except $\chi_2$ ($m_{\chi_2}^{\mathcal{W}} = 0$, $m_{\chi_{\mathrm{Weil}}}^{\mathcal{W}} = 1$ for $\chi_{\mathrm{Weil}} \neq \chi_2$).
+
+Note that covariance and multiplicativity alone do not uniquely fix a linear lift of $\SO(2,\F_d)$, as twisting by any character $\xi \in \widehat{\SO(2,\F_d)}$ preserves both properties. We fix the unique lift $U_R$ normalized by $\Tr(U_R) = -1$ for all $R \neq I$, namely the quadratic-character twist $U_R := \chi_2(R)\mathcal{W}(R)$. Its exact phase-point expansion is
+\begin{equation}\label{eq:UR_phasepoint}
   U_I = I_d = \frac{1}{d}\sum_{\mathbf{p}\in\F_d^2} A_{\mathbf{p}}, \qquad
   U_{-I} = -A_{\mathbf{0}}, \qquad
   U_{R(t)} = \frac{1}{d}\sum_{\mathbf{p}\in\F_d^2} \omega^{\tr(t(p_1^2+p_2^2))}\,A_{\mathbf{p}} \quad (t \in \F_d^*).
 \end{equation}
-(One verifies immediately that $\Tr(U_{R(t)}) = \frac{1}{d}\Sigma(tI_2) = -1$ by Lemma~\ref{lem:2d_gauss} since $\det(tI_2) = t^2$ is a nonzero square, and $\Tr(U_{-I}) = -\Tr(A_{\mathbf{0}}) = -1$.) Hence the multiplicity of any character $\chi \in \widehat{\SO(2,\F_d)}$ is
+To verify~\eqref{eq:UR_phasepoint} directly, compute the computational-basis matrix elements of the right-hand side using $\langle x | A_{(q,r)} | y \rangle = \delta_{x+y,2q}\omega^{\tr(r(x-y))}$:
+\begin{equation}
+  \frac{1}{d}\sum_{r\in\F_d} \omega^{\tr\bigl(t(\frac{x+y}{2})^2 + tr^2 + r(x-y)\bigr)}
+  = \frac{G(t)}{d}\,\omega^{\tr\bigl(\frac{t(x+y)^2}{4} - \frac{(x-y)^2}{4t}\bigr)}.
+\end{equation}
+This quadratic kernel matches the canonical metaplectic operator $\mathcal{W}(R(t))$ up to scalar phase (implementing $A_{\mathbf{p}} \mapsto A_{R(t)\mathbf{p}}$), and its trace equals $\frac{1}{d}\Sigma(tI_2) = -1$ by Lemma~\ref{lem:2d_gauss} (as $\det(tI_2) = t^2$ is a nonzero square), whereas $\Tr(\mathcal{W}(R(t))) = -\chi_2(R(t))$; hence the phase-point operator equals $\chi_2(R(t))\mathcal{W}(R(t)) = U_{R(t)}$ identically. Likewise $U_{-I} = -A_{\mathbf{0}} = \chi_2(-I)\mathcal{W}(-I)$ has trace $-1$.
+
+For $U_R$, every character $\chi \in \widehat{\SO(2,\F_d)}$ has multiplicity
 \begin{equation}
   m_\chi = \frac{1}{d+1}\sum_{R\in\SO(2,\F_d)} \overline{\chi(R)}\,\Tr(U_R) = \frac{1}{d+1}\left(d - \sum_{R\neq I} \overline{\chi(R)}\right) =
   \begin{cases}
     0 & \text{if } \chi = \chi_0, \\
-    1 & \text{if } \chi \neq \chi_0.
+    1 & \text{if } \chi \neq \chi_0,
   \end{cases}
 \end{equation}
-Because a pure state $\rho$ is circularly symmetric ($W_\rho(R\mathbf{p}) = W_\rho(\mathbf{p})$ for all $R \in \SO(2,\F_d)$) if and only if $U_R \rho U_R^\dagger = \rho$ for all $R$, the circularly symmetric pure states are precisely the $d$ rank-$1$ eigenprojectors $\rho_\chi = \frac{1}{d+1}\sum_{R\in\SO(2,\F_d)} \overline{\chi(R)}\,U_R$ ($\chi \neq \chi_0$). Taking $W_\chi(\mathbf{p}) = \frac{1}{d}\Tr(A_{\mathbf{p}}\rho_\chi)$ and using $\Tr(A_{\mathbf{p}} A_{\mathbf{q}}) = d\,\delta_{\mathbf{p},\mathbf{q}}$ yields~\eqref{eq:Wchi} identically.
+corresponding to $\chi_{\mathrm{Weil}} = \chi\chi_2 \neq \chi_2$ under $\mathcal{W}$. A pure state $\rho$ is circularly symmetric if and only if $U_R \rho U_R^\dagger = \rho$ for all $R$, so the circularly symmetric pure states are precisely the $d$ rank-$1$ projectors $\rho_\chi = \frac{1}{d+1}\sum_{R\in\SO(2,\F_d)} \overline{\chi(R)}\,U_R$ ($\chi \neq \chi_0$). Taking $W_\chi(\mathbf{p}) = \frac{1}{d}\Tr(A_{\mathbf{p}}\rho_\chi)$ via~\eqref{eq:UR_phasepoint} yields~\eqref{eq:Wchi} identically.
 
 \textbf{Part (2): Uniqueness of $\rho_0$ under radial sign reversal and $O^{\pm}(2,\F_d)$-invariance.}
-For $\mathbf{p} \neq \mathbf{0}$, $W_\chi(\mathbf{p}) = f_\chi(p_1^2 + p_2^2)$ where $f_\chi(s) := \frac{1}{d(d+1)}\bigl(1 + \sum_{t\in\F_d^*} \overline{\chi(R(t))}\,\omega^{\tr(ts)}\bigr)$. Set $\delta_\chi(t) := \overline{\chi(R(-t))} - \overline{\chi(R(t))}$ for $t \in \F_d^*$ and $\delta_\chi(0) := 0$. Because $t \mapsto -t$ is a bijection of $\F_d^*$, we automatically have $\sum_{t\in\F_d} \delta_\chi(t) = 0$. Therefore $f_\chi(-s) = f_\chi(s)$ holds for all $s \in \F_d^*$ if and only if
-\begin{equation}
-  \sum_{t \in \F_d} \delta_\chi(t)\,\omega^{\tr(ts)} = 0 \qquad \text{for all } s \in \F_d.
-\end{equation}
-By invertibility of the discrete Fourier transform on $\F_d$, this holds if and only if $\delta_\chi(t) = 0$ for all $t \in \F_d^*$, i.e., $\chi(R(t))^{-1} = \chi(R(-t)) = \chi(R(t))$, so $\chi(R(t))^2 = 1$ for all $t \in \F_d^*$. Since $\chi(-I)^2 = \chi(I) = 1$ automatically and $\chi \neq \chi_0$, this uniquely selects the order-$2$ character $\chi = \chi_2$ of $\SO(2,\F_d) \cong \Z_{d+1}$, given on $S^1(\F_{d^2})$ by $\chi_2(z) = z^{(d+1)/2}$. Evaluating $\chi_2$ on $z(t) = (1+ti)^2/(1+t^2)$ with $u = 1+ti \in \F_{d^2}^*$ ($u^{d+1} = 1+t^2$) gives
-\begin{equation}
-  \chi_2(R(t)) = \frac{u^{d+1}}{(1+t^2)^{(d+1)/2}} = (1+t^2)^{-(d-1)/2} = \eta(t^2+1),
-\end{equation}
-while $\chi_2(-I) = (-1)^{(d+1)/2} = +1$ since $4 \mid (d+1)$. Thus $W_{\chi_2} = W_0$ and $\rho_{\chi_2} = \rho_0$. Finally, any element $A \in O^{\pm}(2,\F_d)$ with $A^T A = -I_2$ negates $Q(\mathbf{p}) \mapsto -Q(\mathbf{p})$, so a circularly symmetric state is $O^{\pm}(2,\F_d)$-invariant if and only if $f_\chi(-s) = f_\chi(s)$ for all $s \in \F_d^*$, equivalently $\rho_\chi = \rho_0$.
+For $\mathbf{p} \neq \mathbf{0}$, $W_\chi(\mathbf{p}) = f_\chi(p_1^2 + p_2^2)$ where $f_\chi(s) := \frac{1}{d(d+1)}\bigl(1 + \sum_{t\in\F_d^*} \overline{\chi(R(t))}\,\omega^{\tr(ts)}\bigr)$. Define $\delta_\chi(t) := \overline{\chi(R(-t))} - \overline{\chi(R(t))}$ for $t \in \F_d^*$ and $\delta_\chi(0) := 0$. Because $t \mapsto -t$ is a bijection of $\F_d^*$, $\sum_{t\in\F_d}\delta_\chi(t) = 0$ holds automatically. Hence $f_\chi(-s) = f_\chi(s)$ for all $s \in \F_d^*$ if and only if $\sum_{t\in\F_d}\delta_\chi(t)\omega^{\tr(ts)} = 0$ for all $s \in \F_d$. By nondegeneracy of the field trace pairing (invertibility of the additive Fourier transform on $\F_d$), this holds if and only if $\chi(R(t))^{-1} = \chi(R(-t)) = \chi(R(t))$, i.e., $\chi(R(t))^2 = 1$ for all $t \in \F_d^*$. Since $\chi(\pm I)^2 = 1$ automatically and $\chi \neq \chi_0$, cyclicity of $\SO(2,\F_d)$ uniquely selects $\chi = \chi_2$ (equivalently $\chi_{\mathrm{Weil}} = \chi_0$). By~\eqref{eq:chi2_eval} and $\chi_2(-I) = +1$, $W_{\chi_2} = W_0$ and $\rho_{\chi_2} = \rho_0$. Since matrices $A \in O^{\pm}(2,\F_d)$ with $A^T A = -I_2$ exist by Lemma~\ref{lem:jacobsthal}(3) and map $Q(\mathbf{p}) \mapsto -Q(\mathbf{p})$, a circularly symmetric state is $O^{\pm}(2,\F_d)$-invariant if and only if $f_\chi(-s) = f_\chi(s)$ for all $s \in \F_d^*$, i.e., $\rho_\chi = \rho_0$.
 
-\textbf{Part (3): Exact MUS vs MUB-balanced separation at $d = 23$ and $d = 71$.}
-Every striation of $\F_d^2$ has a nonzero direction vector $v = (v_1, v_2)$ with $\gamma := Q(v) \neq 0$, and the Legendre symbol $\eta(\gamma) \in \{+1, -1\}$ is invariant under scaling $v$ and under $\SO(2,\F_d)$. Since $\SO(2,\F_d)$ acts transitively on each circle $C_\epsilon$ with kernel $\{I,-I\}$ on $\mathbb{P}^1(\F_d)$, the $d+1$ striations split into two $\SO(2,\F_d)$-orbits $\mathcal{O}_+$ and $\mathcal{O}_-$ of size $(d+1)/2$ each. For any striation with direction $v$ ($Q(v) = \gamma$) and orthogonal vector $w = (-v_2, v_1)$ ($v^T w = 0$, $Q(w) = \gamma$), the lines $L_b = \{uv + bw : u \in \F_d\}$ ($b \in \F_d$) satisfy $Q(uv + bw) = \gamma(u^2 + b^2)$. Summing~\eqref{eq:Wchi} over $u \in \F_d$ and writing $c_\chi(t) := \overline{\chi(R(t))}$ gives
-\begin{equation}
-  p_b^{(\gamma)} = \frac{1 - \chi(-I)\,\delta_{b,0}}{d+1} + \frac{G(1)}{d(d+1)}\sum_{t\in\F_d^*} c_\chi(t)\,\eta(t\gamma)\,\omega^{\tr(t\gamma b^2)}.
-\end{equation}
-Reindexing $b$ by a square root of $\pm\gamma$ reduces the two orbits to $\gamma = +1$ and $\gamma = -1$:
+\textbf{Part (3): Existential separation of circularly symmetric MUS and MUB-balanced states.}
+Because $\SO(2,\F_d)$ acts transitively on each circle $C_\epsilon$ with kernel $\{\pm I\}$ on $\mathbb{P}^1(\F_d)$, the $d+1$ striations split into two $\SO(2,\F_d)$-orbits $\mathcal{O}_+$ and $\mathcal{O}_-$ of size $(d+1)/2$ each, indexed by $\eta(Q(v)) \in \{+1, -1\}$ for any direction vector $v$ of the striation. Choosing $w = (-v_2, v_1)$ orthogonal to $v = (v_1, v_2)$ ($Q(w) = Q(v) = \gamma \neq 0$), the lines $L_b = \{uv + bw : u \in \F_d\}$ satisfy $Q(uv+bw) = \gamma(u^2+b^2)$. Summing~\eqref{eq:Wchi} over $u \in \F_d$ and writing $c_\chi(t) := \overline{\chi(R(t))}$, then reindexing $b$ by a square root of $\pm\gamma$, yields the exact outcome distributions on $\mathcal{O}_+$ and $\mathcal{O}_-$:
 \begin{align}\label{eq:pm_probs}
   p_b^{(+)} &= \frac{1 - \chi(-I)\,\delta_{b,0}}{d+1} + \frac{G(1)}{d(d+1)}\sum_{t\in\F_d^*} c_\chi(t)\,\eta(t)\,\omega^{\tr(tb^2)}, \\
   p_b^{(-)} &= \frac{1 - \chi(-I)\,\delta_{b,0}}{d+1} + \frac{G(1)}{d(d+1)}\sum_{t\in\F_d^*} c_\chi(-t)\,\eta(t)\,\omega^{\tr(tb^2)}. \nonumber
 \end{align}
-Since $\frac{d+1}{2}P_+ + \frac{d+1}{2}P_- = 2$ by~\eqref{eq:purity_sum}, $|\psi_\chi\rangle$ is a MUS if and only if $\Delta_2 := P_+ - P_- = 0$.
+By~\eqref{eq:purity_sum}, $\frac{d+1}{2}(P_+ + P_-) = 2$, so $|\psi_\chi\rangle$ is a MUS if and only if $\Delta_2 := P_+ - P_- = 0$. (At $d = 3$, evaluating~\eqref{eq:pm_probs} on the two characters $\chi \neq \chi_2$ yields $P_\pm = \frac{1}{2} \pm \frac{\sqrt{3}}{12}$, so neither is MUS.)
 
-Now let $d = p \equiv 3 \pmod 4$ be prime (so $G(1) = i\sqrt{p}$) and suppose $\chi$ has order $3$ or $6$ with $\chi(-I) = +1$ (which requires $6 \mid (p+1)$ for order $3$, and $12 \mid (p+1)$ for order $6$). Then $c_\chi(t)$ lies in $\Z[\zeta_6]$ and admits the exact integer decomposition
-\begin{equation}
-  c_\chi(t) = \frac{1}{2}A_2(t) + \frac{i\sqrt{3}}{2}B_2(t), \qquad A_2(t) \in \{-2,-1,1,2\},\; B_2(t) \in \{-1,0,1\},
-\end{equation}
-where $c_\chi(-t) = \overline{c_\chi(t)}$ implies $A_2(-t) = A_2(t)$ (even) and $B_2(-t) = -B_2(t)$ (odd). Setting
+Note that while radial sign reversal ($c_\chi(-t) = c_\chi(t)$) immediately implies $p_b^{(+)} = p_b^{(-)}$ and hence MUB-balancedness, equality of the multisets $\{p_b^{(+)}\}$ and $\{p_b^{(-)}\}$ is equivalent to $\Delta_k := \sum_{b\in\F_d}\bigl((p_b^{(+)})^k - (p_b^{(-)})^k\bigr) = 0$ for all $1 \le k \le d$. In particular, any MUS state with $\Delta_k \neq 0$ for some $k \ge 3$ is strictly non-MUB-balanced.
+
+Let $d = p \equiv 3 \pmod 4$ be prime ($G(1) = i\sqrt{p}$) and suppose $\chi$ has order $3$ or $6$ in the twisted labeling $U_R$ with $\chi(-I) = +1$ (requiring $6 \mid (p+1)$ for order $3$ and $12 \mid (p+1)$ for order $6$). Then $2 c_\chi(t) = A_2(t) + i\sqrt{3}\,B_2(t)$ with $A_2(t) \in \{-2,-1,1,2\}$ even and $B_2(t) \in \{-1,0,1\}$ odd. Setting
 \begin{equation}
   U_b := i\sqrt{p}\sum_{t\in\F_p^*} A_2(t)\eta(t)\omega^{tb^2} \in \R, \qquad
   V_b := \sqrt{3p}\sum_{t\in\F_p^*} B_2(t)\eta(t)\omega^{tb^2} \in \R,
 \end{equation}
-we have $p_b^{(\pm)} = \frac{1 - \delta_{b,0}}{p+1} + \frac{U_b \mp V_b}{2p(p+1)}$, with $U_0 = 0$ (as $A_2\eta$ is odd), $V_0 = \sqrt{3p}\,J_{\mathrm{int}}$, and $\sum_{b\in\F_p} V_b = 0$ (as $B_2$ is odd), where we define the exact integer witnesses
+we have $p_b^{(\pm)} = \frac{1 - \delta_{b,0}}{p+1} + \frac{U_b \mp V_b}{2p(p+1)}$ with $U_0 = 0$, $V_0 = \sqrt{3p}\,J_{\mathrm{int}}$, and $\sum_{b\in\F_p} V_b = 0$, where
 \begin{align}
   J_{\mathrm{int}} &:= \sum_{t\in\F_p^*} B_2(t)\eta(t), \\
   K_{\mathrm{int}} &:= \sum_{\substack{t,t'\in\F_p^* \\ t+t'\neq 0}} \bigl(A_2(t)B_2(t') + B_2(t)A_2(t')\bigr)\eta(t)\eta(t')\eta(t+t'), \\
@@ -449,156 +410,162 @@ we have $p_b^{(\pm)} = \frac{1 - \delta_{b,0}}{p+1} + \frac{U_b \mp V_b}{2p(p+1)
   S_{AAAB} &:= \sum_{\substack{t_1,\dots,t_4\in\F_p^* \\ s = \sum t_i \neq 0}} A_2(t_1)A_2(t_2)A_2(t_3)B_2(t_4)\eta(t_1 t_2 t_3 t_4 s), \\
   S_{ABBB} &:= \sum_{\substack{t_1,\dots,t_4\in\F_p^* \\ s = \sum t_i \neq 0}} A_2(t_1)B_2(t_2)B_2(t_3)B_2(t_4)\eta(t_1 t_2 t_3 t_4 s).
 \end{align}
-Expanding $\Delta_k := \sum_{b\in\F_p}\bigl((p_b^{(+)})^k - (p_b^{(-)})^k\bigr)$ and evaluating the inner sums over $b \in \F_p$ via $\sum_b \omega^{sb^2} = p\,\delta_{s,0} + i\sqrt{p}\,\eta(s)$ yields:
+Evaluating the inner sums over $b \in \F_p$ via $\sum_b \omega^{sb^2} = p\,\delta_{s,0} + i\sqrt{p}\,\eta(s)$ yields:
 \begin{enumerate}
-  \item $\sum_{b\in\F_p} U_b V_b = -\frac{1}{2}p\sqrt{3p}\,K_{\mathrm{int}}$, so $\Delta_2 = \frac{2\sqrt{3p}}{p(p+1)^2}J_{\mathrm{int}} + \frac{\sqrt{3p}}{2p(p+1)^2}K_{\mathrm{int}}$. Thus $J_{\mathrm{int}} = K_{\mathrm{int}} = 0$ certifies exact MUS ($\Delta_2 = 0$, $P_+ = P_- = 2/(p+1)$).
-  \item Whenever $J_{\mathrm{int}} = K_{\mathrm{int}} = 0$, all linear and quadratic terms in $\Delta_3$ vanish identically (since $U_0 = V_0 = \sum_b V_b = \sum_b U_b V_b = 0$), while the $s \neq 0$ terms cancel by $(t_1,t_2,t_3) \mapsto (-t_1,-t_2,-t_3)$, leaving
+  \item $\sum_{b\in\F_p} U_b V_b = -\frac{1}{2}p\sqrt{3p}\,K_{\mathrm{int}}$, hence $\Delta_2 = \frac{\sqrt{3p}}{2p(p+1)^2}(4J_{\mathrm{int}} + K_{\mathrm{int}})$. Thus $J_{\mathrm{int}} = K_{\mathrm{int}} = 0$ certifies exact MUS ($\Delta_2 = 0$, $P_+ = P_- = 2/(p+1)$).
+  \item Whenever $J_{\mathrm{int}} = K_{\mathrm{int}} = 0$, all linear and quadratic terms in $\Delta_3$ vanish and the $s \neq 0$ terms cancel under $(t_1,t_2,t_3) \mapsto (-t_1,-t_2,-t_3)$, leaving
   \begin{equation}\label{eq:delta3_exact}
     \Delta_3 = -\frac{1}{4p^3(p+1)^3}\sum_{b\in\F_p}\bigl(3U_b^2 V_b + V_b^3\bigr) = \frac{3\sqrt{3p}}{4p(p+1)^3}\bigl(S_{AAB} - S_{BBB}\bigr).
   \end{equation}
-  \item Whenever $J_{\mathrm{int}} = K_{\mathrm{int}} = 0$ and $S_{AAB} = S_{BBB}$ (so $\Delta_2 = \Delta_3 = 0$), all lower-degree terms in $\Delta_4$ vanish identically, while the $s = 0$ term cancels by $(t_1,\dots,t_4) \mapsto (-t_1,\dots,-t_4)$, leaving
+  \item Whenever $J_{\mathrm{int}} = K_{\mathrm{int}} = 0$ and $S_{AAB} = S_{BBB}$ (so $\Delta_2 = \Delta_3 = 0$), all lower-degree terms in $\Delta_4$ vanish and the $s = 0$ term cancels under $(t_1,\dots,t_4) \mapsto (-t_1,\dots,-t_4)$, leaving
   \begin{equation}\label{eq:delta4_exact}
     \Delta_4 = -\frac{1}{2p^4(p+1)^4}\sum_{b\in\F_p}\bigl(U_b^3 V_b + U_b V_b^3\bigr) = -\frac{\sqrt{3p}}{2p^2(p+1)^4}\bigl(S_{AAAB} - 3S_{ABBB}\bigr).
   \end{equation}
 \end{enumerate}
-Evaluating these exact integer sums (verified with zero floats by \texttt{verify\_zero\_float.py} and, for $d = 23$, inside the Lean~4.36.0 kernel via \texttt{FiniteFieldCerts}):
+Fixing the explicit cyclic generators $g_{23} = R(2)$ at $d = 23$ (corresponding to $4 + 10i \in S^1(\F_{23})$) and $g_{71} = R(9)$ at $d = 71$ (corresponding to $25 + 21i \in S^1(\F_{71})$) with $\chi_m(g_p) = e^{2\pi i m/(p+1)}$, exact integer evaluation yields:
 \begin{itemize}
-  \item For $d = 23$ (order-$3$ character, $m = 8$; the conjugate $m = 16$ reverses the signs of $B_2, S_{AAB}, S_{BBB}$): $J_{\mathrm{int}} = 0$, $K_{\mathrm{int}} = 0$, $S_{AAB} = -18$, $S_{BBB} = -66$, so $S_{AAB} - S_{BBB} = 48$ and
+  \item At $d = 23$, $m = 8$ (twisted order $3$; canonical Weil label $m_{\mathrm{Weil}} = 20$, order $6$; conjugate $m = 16$ negates $B_2, S_{AAB}, S_{BBB}$): $J_{\mathrm{int}} = K_{\mathrm{int}} = 0$, $S_{AAB} = -18$, $S_{BBB} = -66$, so $S_{AAB} - S_{BBB} = 48$ and
   \begin{equation}
     |\Delta_3| = \frac{3\sqrt{69}}{4 \cdot 23 \cdot 24^3}\cdot 48 = \frac{\sqrt{69}}{8832} \approx 9.40514477 \times 10^{-4} > 0.
   \end{equation}
-  \item For $d = 71$ (order-$6$ character, $m = 12$; conjugate $m = 60$): $J_{\mathrm{int}} = 0$, $K_{\mathrm{int}} = 0$, $S_{AAB} = S_{BBB} = -42$ (so $\Delta_3 = 0$), and $S_{AAAB} = 2772$, $S_{ABBB} = 2268$, so $S_{AAAB} - 3S_{ABBB} = -4032$ and
+  \item At $d = 71$, $m = 12$ (twisted order $6$; canonical Weil label $m_{\mathrm{Weil}} = 48$, order $3$; conjugate $m = 60$ negates $B_2$): $J_{\mathrm{int}} = K_{\mathrm{int}} = 0$, $S_{AAB} = S_{BBB} = -42$ (so $\Delta_3 = 0$), and $S_{AAAB} = 2772$, $S_{ABBB} = 2268$, so $S_{AAAB} - 3S_{ABBB} = -4032$ and
   \begin{equation}
     |\Delta_4| = \frac{\sqrt{213}}{2 \cdot 71^2 \cdot 72^4}\cdot 4032 = \frac{7\sqrt{213}}{470385792} \approx 2.17186910 \times 10^{-7} > 0.
   \end{equation}
 \end{itemize}
-Because equal multisets $\{p_b^{(+)}\}$ and $\{p_b^{(-)}\}$ would force $\Delta_k = 0$ for all $k \ge 1$, both families are exact circularly symmetric MUS states that strictly fail MUB-balancedness.
+Both pairs are exact circularly symmetric MUS states that strictly fail MUB-balancedness.
 \end{proof}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_mus_separation_and_d3.pdf}
-\caption{(a) Sorted probability distributions $p_{(k)}^{(+)}$ and $p_{(k)}^{(-)}$ for the $d = 23$ order-$3$ circularly symmetric MUS state (Theorem~\ref{thm:d3mod4}): both orbits share exact purity $P_+ = P_- = 1/12$ yet exhibit clear spectral asymmetry ($|\Delta_3| = \sqrt{69}/8832$, $\max_k |p_{(k)}^{(+)} - p_{(k)}^{(-)}| \approx 0.03553$). (b) Exact determinant curves $\det\rho(\tilde\theta)$ over all $216$ MUB-balanced striation assignments in $d = 3$ (Theorem~\ref{thm:d3complete}): the $144$ non-concurrent assignments remain strictly negative below $(\sqrt{148}-16)/216 \approx -0.01775$, while the $72$ concurrent assignments touch zero uniquely at $\tilde\theta = \pi$, recovering the $9$-element Hesse Clifford orbit.}
+\caption{(a) Sorted probability distributions $p_{(k)}^{(+)}$ and $p_{(k)}^{(-)}$ for the $d = 23$ circularly symmetric MUS state ($m = 8$ in $U_R$, $m_{\mathrm{Weil}} = 20$ in $\mathcal{W}$, Theorem~\ref{thm:d3mod4}): both orbits share exact purity $P_+ = P_- = 1/12$ yet exhibit spectral asymmetry ($|\Delta_3| = \sqrt{69}/8832$, $\max_k |p_{(k)}^{(+)} - p_{(k)}^{(-)}| \approx 0.03553$). (b) Exact determinant curves $\det\rho(\tilde\theta)$ over all $216$ MUB-balanced striation assignments in $d = 3$ (Theorem~\ref{thm:d3complete}): the $144$ non-concurrent assignments are bounded above by $(\sqrt{148}-16)/216 \approx -0.01775 < 0$ (with equality attained), while the $72$ concurrent assignments touch zero uniquely at $\tilde\theta \equiv \pi \pmod{2\pi}$, recovering the $9$-element Hesse Clifford orbit.}
 \label{fig:fig2}
 \end{figure}
 
-\section{Proof of Theorem~\texorpdfstring{\ref{thm:d3complete}}{4}: Complete Unconditional Classification in \texorpdfstring{$d = 3$}{d = 3}}\label{sec:thm4}
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:d3complete}}{4}: Independent Radon-Inversion Classification in \texorpdfstring{$d = 3$}{d = 3}}\label{sec:thm4}
 
-We now remove all symmetry hypotheses in dimension $d = 3$. Let $\rho = |\psi\rangle\langle\psi|$ be any MUB-balanced pure state in $\C^3$ with common probability multiset $\{p_0, p_1, p_2\}$ across all four striations $\mu \in \{\infty, 0, 1, 2\}$.
+Let $\rho = |\psi\rangle\langle\psi|$ be any MUB-balanced pure state in $\C^3$ with common probability multiset $\{p_0, p_1, p_2\}$ across the four striations $\mu \in \{\infty, 0, 1, 2\}$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:d3complete}]
-Because $\rho$ is MUB-balanced, it is a MUS, so $\{p_0, p_1, p_2\}$ satisfies the two symmetric constraints
-\begin{equation}
-  p_0 + p_1 + p_2 = 1, \qquad p_0^2 + p_1^2 + p_2^2 = \frac{2}{3+1} = \frac{1}{2}.
-\end{equation}
-This intersection of the probability simplex with the sphere of radius $1/\sqrt{2}$ is a circle of radius $1/\sqrt{6}$ centered at $(1/3, 1/3, 1/3)$, parametrized completely by a single angle $\theta \in [0, 2\pi)$:
+Because $\rho$ is MUB-balanced, it is a MUS, so $p_0 + p_1 + p_2 = 1$ and $p_0^2 + p_1^2 + p_2^2 = 1/2$. This circle in the probability simplex is parametrized completely by $\theta \in [0, 2\pi)$:
 \begin{equation}\label{eq:simplex_circle}
-  p_0(\theta) = \frac{1}{3} + \frac{1}{3}\cos\theta, \qquad
-  p_1(\theta) = \frac{1}{3} - \frac{1}{6}\cos\theta - \frac{\sqrt{3}}{6}\sin\theta, \qquad
-  p_2(\theta) = \frac{1}{3} - \frac{1}{6}\cos\theta + \frac{\sqrt{3}}{6}\sin\theta.
+  p_k(\theta) = \frac{1 + \cos(\theta + 2\pi k/3)}{3} \qquad (k \in \{0, 1, 2\}),
 \end{equation}
-(Note that $p_k(\theta) \ge 0$ automatically for all $\theta \in [0, 2\pi)$, with $p_k(\theta) = 0$ if and only if $\theta \equiv \pi - 2\pi k/3 \pmod{2\pi}$, giving the multiset $\{0, 1/2, 1/2\}$.)
+which automatically satisfies $p_k(\theta) \ge 0$, with $p_k(\theta) = 0$ if and only if $\theta + 2\pi k/3 \equiv \pi \pmod{2\pi}$ (giving $\{0, 1/2, 1/2\}$).
 
-An assignment of $\{p_0, p_1, p_2\}$ to the three parallel lines of each of the four striations is specified by four permutations $(\pi_\infty, \pi_0, \pi_1, \pi_2) \in S_3^4$. Relabeling the symbols $\{0,1,2\}$ (which merely shifts $\theta$ by multiples of $2\pi/3$ or negates $\theta$) fixes $\pi_\infty = (0, 1, 2)$ without loss of generality, leaving exactly $|S_3|^3 = 216$ assignments. For each assignment, Radon inversion~\eqref{eq:radon_inv} uniquely determines a Hermitian $3\times 3$ matrix $\rho(\theta) = \sum_{(q,r)\in\F_3^2} W(q,r) A_{(q,r)}$ where
+An assignment of $\{p_0, p_1, p_2\}$ to the three parallel lines of each striation is specified by $(\pi_\infty, \pi_0, \pi_1, \pi_2) \in S_3^4$. Relabeling the indices $\{0,1,2\}$ fixes $\pi_\infty = (0, 1, 2)$ without loss of generality, leaving $|S_3|^3 = 216$ labeled assignments. For each assignment, Radon inversion~\eqref{eq:radon_inv} gives the unique Hermitian $3 \times 3$ matrix $\rho(\theta) = \sum_{(q,r)\in\F_3^2} W(q,r) A_{(q,r)}$ with
 \begin{equation}
   W(q,r) = \frac{1}{3}\Bigl(p_{\pi_\infty(q)} + p_{\pi_0(r)} + p_{\pi_1(r-q)} + p_{\pi_2(r-2q)} - 1\Bigr).
 \end{equation}
-We verify directly that $\Tr(\rho(\theta)) = 1$ and $\Tr(\rho(\theta)^2) = 1$ hold identically for all $216$ assignments and all $\theta$: summing $W(q,r)$ over $\F_3^2$ gives $\frac{1}{3}(3 \cdot 4 \cdot 1 - 9) = 1$, and summing $W(q,r)^2$ using the orthogonality of distinct striations (every pair of lines from distinct striations meets in one point) gives
-\begin{equation}
-  \Tr\bigl(\rho(\theta)^2\bigr) = 3\sum_{q,r} W(q,r)^2 = \sum_{\mu} \sum_{j=0}^{2} p_j^2 - 1 = 4 \cdot \frac{1}{2} - 1 = 1.
-\end{equation}
-Now let $\lambda_1, \lambda_2, \lambda_3 \in \R$ be the eigenvalues of the Hermitian matrix $\rho(\theta)$. Because $\sum_i \lambda_i = 1$ and $\sum_i \lambda_i^2 = 1$, we have $\lambda_1\lambda_2 + \lambda_2\lambda_3 + \lambda_3\lambda_1 = \frac{1}{2}\bigl((\sum\lambda_i)^2 - \sum\lambda_i^2\bigr) = 0$. Therefore $\rho(\theta)$ is positive semidefinite (hence a rank-$1$ pure state with spectrum $\{1,0,0\}$) if and only if $\det\rho(\theta) = \lambda_1\lambda_2\lambda_3 = 0$. (Indeed, if $\det\rho(\theta) = 0$, say $\lambda_3 = 0$, then $\lambda_1\lambda_2 = 0$ and $\lambda_1+\lambda_2 = 1$ force $\{\lambda_1,\lambda_2,\lambda_3\} = \{1,0,0\}$; conversely, if $\lambda_1,\lambda_2,\lambda_3 \ge 0$, then $\sum_{i<j}\lambda_i\lambda_j = 0$ forces at least two eigenvalues to vanish, so $\det\rho(\theta) = 0$.)
+For all $216$ assignments and all $\theta$, summing $W(q,r)$ gives $\Tr(\rho(\theta)) = 1$, and orthogonality of distinct striations gives $\Tr(\rho(\theta)^2) = 3\sum_{q,r} W(q,r)^2 = 4 \cdot \frac{1}{2} - 1 = 1$. Writing $\lambda_1, \lambda_2, \lambda_3 \in \R$ for the eigenvalues of the Hermitian matrix $\rho(\theta)$, we have $\lambda_1\lambda_2 + \lambda_2\lambda_3 + \lambda_3\lambda_1 = \frac{1}{2}\bigl((\sum\lambda_i)^2 - \sum\lambda_i^2\bigr) = 0$. Therefore $\rho(\theta)$ is positive semidefinite (hence rank-$1$ with spectrum $\{1,0,0\}$) if and only if $\det\rho(\theta) = \lambda_1\lambda_2\lambda_3 = 0$.
 
-Call an assignment \emph{concurrent on symbol $k \in \{0,1,2\}$} if the four lines assigned $p_k$ across the four striations meet at a common point $\mathbf{p}_0 = (q_0, r_0) \in \F_3^2$; otherwise call it \emph{non-concurrent}. Since two lines determine a unique point and any point determines a unique line in each striation, there are $9 \times 2^3 = 72$ concurrent assignments ($24$ for each $k \in \{0,1,2\}$, since $\pi_\infty(q_0) = k$ fixes $q_0$, leaving $3$ choices for $r_0$ and $2^3 = 8$ choices for the remaining two labels in $\pi_0, \pi_1, \pi_2$), and $216 - 72 = 144$ non-concurrent assignments.
+Call an assignment \emph{concurrent on symbol $k \in \{0,1,2\}$} if the four lines assigned $p_k$ meet at a common point $\mathbf{p}_0 = (q_0, r_0) \in \F_3^2$; otherwise call it \emph{non-concurrent}. For fixed $k$, $\pi_\infty(q_0) = k$ fixes $q_0 = k$, leaving $3$ choices for $r_0$ and $2^3 = 8$ choices for the remaining two labels in $\pi_0, \pi_1, \pi_2$, i.e., $24$ assignments per symbol. The three symbol classes are pairwise disjoint: if an assignment were simultaneously concurrent on distinct symbols $k_1 \neq k_2$ at distinct points $\mathbf{p}_1 \neq \mathbf{p}_2$, then the unique affine line in $\F_3^2$ joining $\mathbf{p}_1$ and $\mathbf{p}_2$ would belong to one of the four striations and receive both distinct labels $k_1$ and $k_2$, contradicting bijectivity of its permutation. Thus there are $3 \times 24 = 72$ concurrent assignments and $216 - 72 = 144$ non-concurrent assignments.
 
-Computing $\det\rho(\theta)$ symbolically over $\Q(i,\sqrt{3})[\cos\theta, \sin\theta]/(\cos^2\theta + \sin^2\theta - 1)$ across all $216$ assignments (certified with zero floats in \texttt{verify\_zero\_float.py}) partitions the $216$ determinants into exactly five closed-form trigonometric polynomials:
+Writing $z = e^{i\theta}$ and $\zeta = e^{2\pi i/3}$ (so $p_k = (2 + z\zeta^k + z^{-1}\zeta^{-k})/6$), exact symbolic expansion of $18^3\det\rho(\theta) = \sum_{j=-3}^{3} D_j z^j$ ($D_{-j} = \overline{D_j}$) across all $216$ assignments (certified with zero floats over $\Q(i,\sqrt{3})[\cos\theta,\sin\theta]/(\cos^2\theta+\sin^2\theta-1)$ in \texttt{verify\_zero\_float.py}) yields exactly the five closed-form families listed in Table~\ref{tab:d3_coeffs}:
+\begin{table}[htbp]
+\centering
+\caption{Exact Laurent coefficient inventory $18^3\det\rho(\theta) = \sum_{j=-3}^{3} D_j z^j$ ($D_{-j}=\overline{D_j}$, $z=e^{i\theta}$, $\zeta=e^{2\pi i/3}$) across all $216$ MUB-balanced striation assignments in $d = 3$.}
+\label{tab:d3_coeffs}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Assignment class & Count & $D_0$ & $D_1$ & $D_2$ & $D_3$ \\
+\midrule
+Concurrent on $k = 0$ & $24$ & $-432$ & $-243$ & $0$ & $27$ \\
+Concurrent on $k = 1$ & $24$ & $-432$ & $-243\zeta$ & $0$ & $27$ \\
+Concurrent on $k = 2$ & $24$ & $-432$ & $-243\zeta^2$ & $0$ & $27$ \\
+Non-concurrent ($+$) & $72$ & $-432$ & $0$ & $0$ & $108 - 81\zeta$ \\
+Non-concurrent ($-$) & $72$ & $-432$ & $0$ & $0$ & $189 + 81\zeta$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{enumerate}
-  \item \emph{All $144$ non-concurrent assignments ($72$ with sign $+$, $72$ with sign $-$):}
+  \item \emph{All $144$ non-concurrent assignments ($72$ with each sign):}
   \begin{equation}\label{eq:det_nonconc}
     \det\rho(\theta) = \frac{\pm 3\sqrt{3}\sin(3\theta) + 11\cos(3\theta) - 16}{216}.
   \end{equation}
-  By Cauchy-Schwarz, for every $\theta \in [0, 2\pi)$,
-  \begin{equation}
-    \pm 3\sqrt{3}\sin(3\theta) + 11\cos(3\theta) \le \sqrt{(3\sqrt{3})^2 + 11^2} = \sqrt{27 + 121} = \sqrt{148} < 16 = \sqrt{256},
-  \end{equation}
-  so $\det\rho(\theta) \le (\sqrt{148} - 16)/216 < -0.01775 < 0$ strictly for all $\theta$. Hence no non-concurrent assignment yields a positive semidefinite state.
-  \item \emph{All $72$ concurrent assignments ($24$ for each $k \in \{0,1,2\}$):} Setting $\tilde\theta := \theta + 2\pi k/3$ and $u_k := \cos\tilde\theta \in [-1, 1]$, every concurrent assignment on symbol $k$ has exact determinant
+  By Cauchy-Schwarz, $\pm 3\sqrt{3}\sin(3\theta) + 11\cos(3\theta) \le \sqrt{27 + 121} = \sqrt{148} < 16$, so $\det\rho(\theta) \le (\sqrt{148} - 16)/216 < -0.01775 < 0$ for all $\theta$ (with the upper bound attained where $\tan(3\theta) = \pm 3\sqrt{3}/11$). Hence no non-concurrent assignment yields a positive semidefinite state.
+  \item \emph{All $72$ concurrent assignments ($24$ per $k \in \{0,1,2\}$):} Setting $\tilde\theta := \theta + 2\pi k/3$ and $u_k := \cos\tilde\theta \in [-1, 1]$, Table~\ref{tab:d3_coeffs} yields
   \begin{equation}\label{eq:det_conc}
-    \det\rho(\theta) = \frac{(u_k - 2)(u_k + 1)^2}{27} \le 0.
+    \det\rho(\theta) = \frac{\cos(3\theta) - 9 u_k - 8}{108} = \frac{4 u_k^3 - 12 u_k - 8}{108} = \frac{(u_k - 2)(u_k + 1)^2}{27} \le 0.
   \end{equation}
-  Because $u_k - 2 \le -1 < 0$ on $[-1, 1]$, equality $\det\rho(\theta) = 0$ holds if and only if $u_k = -1$, that is, $\tilde\theta = \pi$. At this unique angle, $p_k = 0$ and the other two probabilities equal $1/2$. On the common intersection point $\mathbf{p}_0$ of the four $0$-probability lines, Radon inversion~\eqref{eq:radon_inv} gives $W(\mathbf{p}_0) = (0 + 0 + 0 + 0 - 1)/3 = -1/3$. Every other point $\mathbf{p} \neq \mathbf{p}_0$ lies on the unique line connecting $\mathbf{p}_0$ and $\mathbf{p}$ (probability $0$) and on one line of probability $1/2$ in each of the remaining three striations, giving $W(\mathbf{p}) = (0 + \frac{1}{2} + \frac{1}{2} + \frac{1}{2} - 1)/3 = 1/6$. Therefore $\rho = -\frac{1}{3}A_{\mathbf{p}_0} + \frac{1}{6}(3I_3 - A_{\mathbf{p}_0}) = \frac{1}{2}(I_3 - A_{\mathbf{p}_0})$.
+  Because $u_k - 2 \le -1 < 0$ on $[-1, 1]$, $\det\rho(\theta) = 0$ holds if and only if $u_k = -1$, i.e., $\tilde\theta \equiv \pi \pmod{2\pi}$. At this unique angle, $p_k = 0$ and the other two probabilities equal $1/2$. On the concurrency point $\mathbf{p}_0$, Radon inversion~\eqref{eq:radon_inv} gives $W(\mathbf{p}_0) = -1/3$, while every $\mathbf{p} \neq \mathbf{p}_0$ lies on one $0$-probability line and three $\frac{1}{2}$-probability lines, giving $W(\mathbf{p}) = 1/6$. Therefore $\rho = \frac{1}{2}(I_3 - A_{\mathbf{p}_0})$.
 \end{enumerate}
-Conversely, each of the nine matrices $\rho_{\mathbf{p}_0} = \frac{1}{2}(I_3 - A_{\mathbf{p}_0})$ is Hermitian with $\Tr(\rho_{\mathbf{p}_0}) = 1$, $\rho_{\mathbf{p}_0}^2 = \frac{1}{4}(I_3 - 2A_{\mathbf{p}_0} + I_3) = \rho_{\mathbf{p}_0}$, and outcome multiset $\{0, 1/2, 1/2\}$ in all four striations. Figure~\ref{fig:fig2}(b) displays the complete determinant landscape.
+Conversely, each of the nine matrices $\rho_{\mathbf{p}_0} = \frac{1}{2}(I_3 - A_{\mathbf{p}_0})$ is Hermitian with $\Tr(\rho_{\mathbf{p}_0}) = 1$, $\rho_{\mathbf{p}_0}^2 = \rho_{\mathbf{p}_0}$, distinct negative Wigner peaks at $\mathbf{p}_0$, and outcome multiset $\{0, 1/2, 1/2\}$ in all four striations.
 \end{proof}
 
 \section{Discussion}\label{sec:discussion}
 
-The four theorems proved here resolve the structural questions posed by Amburg, Sharma, Sussman, and Wootters~\cite{ASSW2014} and Appleby, Bengtsson, and Dang~\cite{ABD2015} across all odd prime power dimensions $d = p^n$:
+Our four results clarify the structure of MUB-balanced and minimum uncertainty states across odd prime power dimensions $d = p^n$:
 \begin{enumerate}
-  \item Theorem~\ref{thm:stabilizer} completes the proof of the Extended Clifford Stabilizer and Orbit-Cardinality Conjecture of~\cite[Section~11]{ABD2015} for every odd prime power $d = p^n \equiv 3 \pmod 4$ with $d \ge 7$, and corrects the $d = 3$ boundary case where the stabilizer triples in order from $16$ to $48$ and the orbit shrinks from $27$ to $9$.
-  \item Theorems~\ref{thm:d1mod4} and~\ref{thm:d3mod4} furnish a complete classification of circularly symmetric MUS and MUB-balanced states across all odd prime power dimensions $d = p^n$. For $d \equiv 1 \pmod 4$, no circularly symmetric MUS (hence no circularly symmetric MUB-balanced state) exists. For $d \equiv 3 \pmod 4$, $\rho_0$ is uniquely singled out among all $d$ circularly symmetric states by radial sign-reversal symmetry $f_\chi(-s) = f_\chi(s)$ (equivalently $O^{\pm}(2,\F_d)$-invariance), confirming rigorously the remark in~\cite[Section~6]{ASSW2014}, while higher-order characters at $d = 23$ and $d = 71$ reveal genuine circularly symmetric MUS states that fail MUB-balancedness at the third and fourth moments respectively.
-  \item Theorem~\ref{thm:d3complete} establishes the Completeness Conjecture of~\cite{ABD2015} unconditionally in $d = 3$, proving that no symmetry-breaking MUB-balanced states exist in $\C^3$.
+  \item Theorem~\ref{thm:stabilizer} resolves the restricted extended Clifford stabilizer and orbit-cardinality conjecture of~\cite[Section~11]{ABD2015} for every odd prime power $d = p^n \equiv 3 \pmod 4$ with $d \ge 7$ via an elementary two-dimensional Gauss-sum inversion argument, while isolating the exact mechanism ($N_+ = (d-3)/2 = 0$) behind the known $d = 3$ boundary enhancement from order $16$ to $48$ (and orbit size $9$).
+  \item Theorem~\ref{thm:d1mod4} rules out circularly symmetric MUS (and MUB-balanced) states in every split odd prime power dimension $d = p^n \equiv 1 \pmod 4$, combining a universal Cauchy-Schwarz obstruction for $d \ge 13$ with the exact non-isotropic purity splitting~\eqref{eq:noniso_split} that never vanishes for any odd prime power.
+  \item Theorem~\ref{thm:d3mod4} parametrizes all $d$ circularly symmetric pure states in $d = p^n \equiv 3 \pmod 4$ via the $\chi_2$-twisted Weil lift $U_R = \chi_2(R)\mathcal{W}(R)$, proves rigorously the remark in~\cite[Section~6]{ASSW2014} that radial sign reversal $f_\chi(-s) = f_\chi(s)$ (equivalently $O^{\pm}(2,\F_d)$-invariance) uniquely selects $\rho_0$, and establishes existential separation between circularly symmetric MUS and MUB-balanced states via exact third-moment ($d = 23$) and fourth-moment ($d = 71$) witnesses.
+  \item Theorem~\ref{thm:d3complete} gives an elementary, self-contained Radon-inversion proof of the complete $d = 3$ classification (previously deduced from SIC-fiducial classification in~\cite{ABBD2015}), showing that every MUB-balanced qutrit state is Clifford-equivalent to $\rho_0$ (hence rotationally symmetric about its displaced phase-space center $\mathbf{p}_0$).
 \end{enumerate}
 
 \appendix
 \section{Verification Architecture, Script Coverage, and Reproducibility}\label{app:repro}
 
-All computational certificates, high-precision checks, adversarial tests, figures, and Lean~4.36.0 proofs are archived in the MIT-licensed public repository:
+Supporting verification scripts, high-precision cross-checks, adversarial tests, figure generators, and Lean~4.36.0 files are archived in the MIT-licensed public repository
 \begin{center}
   \url{https://github.com/lluiseriksson/mub-balanced-clifford-stabilizers}
 \end{center}
-at verification-suite commit \texttt{fae5eaa9476d} (release tag \texttt{v1.0}). Every script runs cleanly in continuous integration (GitHub Actions). Table~\ref{tab:coverage} specifies the exact division of verification responsibilities across all four independent layers, and Table~\ref{tab:lean} enumerates all $18$ Lean~4.36.0 theorems verified in \texttt{lean/}.
+at verification-suite commit \texttt{4e7f790f4e16} (release tag \texttt{v1.1}). Table~\ref{tab:coverage} documents the exact scope of each verification layer, and Table~\ref{tab:lean} inventories all $18$ Lean~4.36.0 theorems. We emphasize that the $18$ Lean theorems formalize supporting algebraic inequalities, identities, and selected finite-field kernel certificates rather than full end-to-end formalizations of Theorems~\ref{thm:stabilizer} to~\ref{thm:d3complete}, and that Layer~2 provides $60$-digit numerical cross-checks (confirming agreement to $< 10^{-50}$) rather than symbolic proofs.
 
 \begin{table}[htbp]
 \centering
-\caption{Exact verification coverage across Layers~1 to~4. Layer~1 passes a strict AST $(0,0,0)$ static audit (zero float literals, zero \texttt{float}/\texttt{complex} calls, zero floating-point math imports).}
+\caption{Exact scope of the four complementary verification layers. Layer~1 passes an AST $(0,0,0)$ static audit (zero float literals, zero \texttt{float}/\texttt{complex} calls, zero floating-point math imports).}
 \label{tab:coverage}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
 \toprule
-Layer & Script / Directory & Exact Claims Verified \\
+Layer & Script / Directory & Exact Scope Checked \\
 \midrule
-Layer~1 (Exact $\Q/\Z$) & \texttt{verify/verify\_zero\_float.py} (AST $(0,0,0)$) & Thm~1: $S(0)=-2$, $N_+=(d-3)/2$, $|C_{\pm 1}|=d+1$, $|O^{\pm}|=4(d+1)$ for $d\in\{3,7,11,19,23,27,31\}$; exhaustive $\SL^{\pm}(2,\F_p)$ stabilizer for $p\in\{3,7,11\}$; $G(1)^2=-27$ in $\Z[\omega_3]$ for $\F_{27}$. Thm~2: $1$D purity gaps, $P(d)$ factorization, radical squares $96>81$ and $169>160$. Thm~3: $\chi_2(R(t))=\eta(t^2+1)$ for primes $p\le 71$; exact integer witnesses at $d=23$ ($S_{AAB}-S_{BBB}=48$) and $d=71$ ($S_{AAAB}-3S_{ABBB}=-4032$). Thm~4: exact symbolic $\det\rho(\theta)$ over $\Q(i,\sqrt{3})[t,s]/(t^2+s^2-1)$ for all $216$ assignments and all $9$ Hesse states. \\
+Layer~1 (Exact $\Q/\Z$) & \texttt{verify/verify\_zero\_float.py} (AST $(0,0,0)$) & Thm~\ref{thm:stabilizer}: $S(0)=-2$, $N_+=(d-3)/2$, $|C_{\pm 1}|=d+1$, $|O^{\pm}|=4(d+1)$ for $d\in\{3,7,11,19,23,27,31\}$; exhaustive $\SL^{\pm}(2,\F_p)$ stabilizer enumeration for $p\in\{3,7,11\}$; $G(1)^2=-27$ in $\Z[\omega_3]$ for $\F_{27}$. Thm~\ref{thm:d1mod4}: $1$D purity gaps, $P(d)$ factorization, radical squares $96>81$ and $169>160$. Thm~\ref{thm:d3mod4}: $\chi_2(R(t))=\eta(t^2+1)$ for primes $p\le 71$; exact integer witnesses at $d=23$ ($g_{23}=R(2)$, $S_{AAB}-S_{BBB}=48$) and $d=71$ ($g_{71}=R(9)$, $S_{AAAB}-3S_{ABBB}=-4032$). Thm~\ref{thm:d3complete}: exact symbolic $\det\rho(\theta)$ over $\Q(i,\sqrt{3})[t,s]/(t^2+s^2-1)$ for all $216$ assignments and all $9$ Hesse states. \\
 \addlinespace
-Layer~2 ($60$-digit) & \texttt{verify/hp\_check.py} (\texttt{mpmath}, \texttt{dps=60}) & Independent $60$-digit checks of $W_0(\mathbf{0})=-1/d$, $|W_0(\mathbf{p})|\le 1/(d+1)$, purity $\sum W_0^2=1/d$ ($d\in\{3,7,11,19,23,27\}$); exact closed-form $E_{\mathrm{inv}}$ non-isotropic splittings at $d=5,9$ ($<10^{-60}$ error); exact $d=23$ $|\Delta_3|$ and $d=71$ $|\Delta_4|$ ($<10^{-60}$ error); non-concurrent bound $(\sqrt{148}-16)/216$. \\
+Layer~2 ($60$-digit) & \texttt{verify/hp\_check.py} (\texttt{mpmath}, \texttt{dps=60}) & Numerical $60$-digit cross-checks ($<10^{-50}$ residual): $W_0(\mathbf{0})=-1/d$, $|W_0(\mathbf{p})|\le 1/(d+1)$, purity $\sum W_0^2=1/d$ ($d\in\{3,7,11,19,23,27\}$); $E_{\mathrm{inv}}$ non-isotropic splittings at $d=5,9$; $d=23$ $|\Delta_3|$ and $d=71$ $|\Delta_4|$; non-concurrent upper bound $(\sqrt{148}-16)/216$. \\
 \addlinespace
 Layer~3 (Adversarial) & \texttt{tests/test\_mub\_balanced.py} (\texttt{pytest -W error}) & AST $(0,0,0)$ static audit; Lean source hygiene audit; cross-layer JSON consistency; negative controls (shear in $\SL(2,\F_p)$ stabilizes $d=3$ but fails $d=7,11,19$; $d\ge 13$ strict CS violation; non-order-$2$ characters break sign reversal; non-concurrent and perturbed concurrent $d=3$ states have $\det\rho<0$). \\
 \addlinespace
-Layer~4 (Lean~4.36.0) & \texttt{lean/MubBalanced/*.lean} (\texttt{Init}-only, \texttt{-DwarningAsError=true}) & $12$ universal symbolic theorems (all $d$ or all $k$) + $6$ pure-kernel finite-field/integer certificates (Table~\ref{tab:lean}). All $18$ theorems depend only on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. \\
+Layer~4 (Lean~4.36.0) & \texttt{lean/MubBalanced/*.lean} (\texttt{Init}-only, \texttt{-DwarningAsError=true}) & $9$ universally quantified algebraic theorems, $3$ fixed-dimension integer arithmetic certificates, and $6$ pure-kernel finite-field certificates (Table~\ref{tab:lean}). All $18$ theorems depend only on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete inventory of the $18$ Lean~4.36.0 (\texttt{Init}-only) theorems in \texttt{lean/MubBalanced/}, distinguishing universal symbolic theorems from exact kernel-reduced finite-field certificates. Audited by \texttt{lean/AuditAxioms.lean}: every theorem uses standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ with zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. Note: exhaustive $\SL^{\pm}(2,\F_{11})$, the $d=71$ order-$6$ integer witness, and all $216$ symbolic $d=3$ determinants are verified in Layer~1 (\texttt{verify\_zero\_float.py}) and Layer~2 (\texttt{hp\_check.py}).}
+\caption{Complete inventory of the $18$ Lean~4.36.0 (\texttt{Init}-only) theorems archived under \texttt{lean/}, audited by \texttt{lean/AuditAxioms.lean}: every theorem uses standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ with zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. Exhaustive $\SL^{\pm}(2,\F_{11})$, the $d=71$ order-$6$ integer witness, and all $216$ symbolic $d=3$ determinants are verified in Layer~1 (\texttt{verify\_zero\_float.py}) rather than Lean.}
 \label{tab:lean}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Module & Theorem Name & Scope & Axiom Set \\
+Module & Theorem Name & Category and Scope & Axiom Set \\
 \midrule
 \texttt{UniversalBounds} & \texttt{orbit\_size\_identity} & Universal ($\forall k$, $d=4k+3$) & $\{\texttt{propext},\texttt{Quot.sound}\}$ \\
 \texttt{UniversalBounds} & \texttt{unitary\_orbit\_size\_identity} & Universal ($\forall k$, $d=4k+3$) & $\{\texttt{propext},\texttt{Quot.sound}\}$ \\
 \texttt{UniversalBounds} & \texttt{gauss\_inversion\_contradiction} & Universal ($\forall k \ge 1$) & $\{\texttt{propext},\texttt{Quot.sound}\}$ \\
 \texttt{UniversalBounds} & \texttt{unique\_origin\_separation} & Universal ($\forall d \ge 3$) & $\{\texttt{propext}\}$ \\
-\texttt{UniversalBounds} & \texttt{d3\_exception\_exact} & Exact integer identities ($d=3$) & $\emptyset$ \\
 \texttt{UniversalBounds} & \texttt{d1mod4\_1D\_purity\_gap} & Universal ($\forall d \ge 5$) & $\{\texttt{propext},\texttt{Quot.sound}\}$ \\
 \texttt{UniversalBounds} & \texttt{d1mod4\_a\_minus\_negative} & Universal ($\forall d \ge 5$) & $\{\texttt{propext},\texttt{Quot.sound}\}$ \\
 \texttt{UniversalBounds} & \texttt{d1mod4\_cs\_obstruction\_all\_ge13} & Universal ($\forall d \ge 13$) & $\{\texttt{propext},\texttt{Quot.sound}\}$ \\
-\texttt{UniversalBounds} & \texttt{d5\_d9\_radical\_obstruction} & Exact radical squares ($d=5,9$) & $\emptyset$ \\
-\texttt{UniversalBounds} & \texttt{d3\_nonconcurrent\_strict\_neg} & Exact CS bound ($27+121<16^2$) & $\emptyset$ \\
 \texttt{UniversalBounds} & \texttt{d3\_concurrent\_cubic\_nonpos} & Universal ($\forall a,b\in\Z$, $|a|\le b$) & $\{\texttt{propext},\texttt{Quot.sound}\}$ \\
 \texttt{UniversalBounds} & \texttt{d3\_pure\_state\_det\_zero} & Universal ($\forall a_1,a_2,a_3,q\in\Z$) & $\{\texttt{propext},\texttt{Quot.sound}\}$ \\
+\midrule
+\texttt{UniversalBounds} & \texttt{d3\_exception\_exact} & Fixed-dim integer cert ($d=3$) & $\emptyset$ \\
+\texttt{UniversalBounds} & \texttt{d5\_d9\_radical\_obstruction} & Fixed-dim integer cert ($d=5,9$) & $\emptyset$ \\
+\texttt{UniversalBounds} & \texttt{d3\_nonconcurrent\_strict\_neg} & Fixed-dim integer cert ($27+121<16^2$) & $\emptyset$ \\
 \midrule
 \texttt{FiniteFieldCerts} & \texttt{jacobsthal\_prime\_certs} & Kernel cert ($p\in\{3,7,11,19,23\}$) & $\{\texttt{propext}\}$ \\
 \texttt{FiniteFieldCerts} & \texttt{circle\_prime\_certs} & Kernel cert ($p\in\{3,7,11\}$) & $\emptyset$ \\
 \texttt{FiniteFieldCerts} & \texttt{exhaustive\_stabilizer\_d3} & Kernel cert (all $\SL^{\pm}(2,\F_3)$) & $\{\texttt{propext}\}$ \\
 \texttt{FiniteFieldCerts} & \texttt{exhaustive\_stabilizer\_d7} & Kernel cert (all $\SL^{\pm}(2,\F_7)$) & $\{\texttt{propext}\}$ \\
 \texttt{FiniteFieldCerts} & \texttt{f27\_jacobsthal\_and\_circles} & Kernel cert ($\F_{27}=\F_{3^3}$) & $\{\texttt{propext}\}$ \\
-\texttt{FiniteFieldCerts} & \texttt{d23\_order3\_mus\_non\_balanced} & Kernel cert ($d=23$, order $3$) & $\{\texttt{propext}\}$ \\
+\texttt{FiniteFieldCerts} & \texttt{d23\_order3\_mus\_non\_balanced} & Kernel cert ($d=23$, twisted order $3$) & $\{\texttt{propext}\}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -647,21 +614,41 @@ K.~S. Gibbons, M.~J. Hoffman, and W.~K. Wootters,
 Discrete phase space based on finite fields,
 \textit{Phys. Rev. A} \textbf{70}, 062101 (2004).
 
+\bibitem{Appleby2005}
+D.~M. Appleby,
+Symmetric informationally complete-positive operator valued measures and the extended Clifford group,
+\textit{J. Math. Phys.} \textbf{46}, 052107 (2005); quant-ph/0412001.
+
+\bibitem{KlappeneckerRotteler2005}
+A.~Klappenecker and M.~R\"otteler,
+Mutually unbiased bases are complex projective $2$-designs,
+in \textit{Proceedings of the IEEE International Symposium on Information Theory (ISIT 2005)}, pp.~1740-1744 (2005); quant-ph/0502031.
+
 \bibitem{Gross2006}
 D.~Gross,
 Hudson's theorem for finite-dimensional quantum systems,
 \textit{J. Math. Phys.} \textbf{47}, 122107 (2006).
 
+\bibitem{GurevichHadani2007}
+S.~Gurevich and R.~Hadani,
+The geometric Weil representation,
+\textit{Selecta Math. (N.S.)} \textbf{13}, 465-481 (2007); math/0612765.
+
 \bibitem{WoottersSussman2007}
 W.~K. Wootters and D.~M. Sussman,
 Discrete phase space and minimum-uncertainty states,
 in \textit{Proceedings of the Eighth International Conference on Quantum Communication, Measurement and Computing},
-edited by O.~Hirota, J.~H. Shapiro, and M.~Sasaki (NICT Press, Tokyo, 2007), pp.~269-272; arXiv:0704.1277.
+edited by O.~Hirota, J.~H. Shapiro, and M.~Sasaki (NICT Press, Tokyo, 2007), pp.~269-274; arXiv:0704.1277.
 
 \bibitem{Appleby2009}
 D.~M. Appleby,
 Properties of the extended Clifford group with applications to SIC-POVMs and MUBs,
 arXiv:0909.5233 (2009).
+
+\bibitem{Zhu2010}
+H.~Zhu,
+SIC POVMs and Clifford groups in prime dimensions,
+\textit{J. Phys. A: Math. Theor.} \textbf{43}, 305305 (2010); arXiv:1003.3591.
 
 \bibitem{ASSW2014}
 I.~Amburg, R.~Sharma, D.~M. Sussman, and W.~K. Wootters,
@@ -672,6 +659,16 @@ States that ``look the same'' with respect to every basis in a mutually unbiased
 D.~M. Appleby, I.~Bengtsson, and H.~B. Dang,
 Galois unitaries, mutually unbiased bases, and MUB-balanced states,
 \textit{Quantum Inf. Comput.} \textbf{15}, 1261-1294 (2015); arXiv:1409.7987.
+
+\bibitem{ABBD2015}
+O.~Andersson, I.~Bengtsson, K.~Blanchfield, and H.~B. Dang,
+States that are far from being stabilizer states,
+\textit{J. Phys. A: Math. Theor.} \textbf{48}, 345301 (2015); arXiv:1412.8181.
+
+\bibitem{Zhu2015}
+H.~Zhu,
+Mutually unbiased bases as minimal Clifford covariant $2$-designs,
+\textit{Phys. Rev. A} \textbf{91}, 060301(R) (2015); arXiv:1505.01123.
 
 \end{thebibliography}
 
